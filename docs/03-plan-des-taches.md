@@ -1,0 +1,64 @@
+# Plan des tâches — 13 séances de 2 h
+
+Chaque séance suit le même rituel :
+1. Ouvrir Claude Code dans le dossier du projet et demander : « Lis CLAUDE.md et docs/taches.md, on attaque la séance N ».
+2. Passer en **mode plan** (touches Maj+Tab) et valider le plan proposé.
+3. Laisser coder, puis **tester soi-même** dans le navigateur.
+4. Noter les tests dans `docs/05-cahier-de-recette.md`.
+5. Faire un **commit** et l'envoyer sur GitHub (« fais un commit et pousse sur GitHub »).
+6. Cocher la séance ci-dessous.
+
+## Préparation
+
+- [ ] **Séance 1 — Installation (2 h)**
+  - Activer Linux sur le Chromebook (déjà fait) et installer Node.js et Git.
+  - Créer les comptes gratuits Vercel, Supabase et Resend (avec GitHub).
+  - Créer le projet Next.js, le premier dépôt GitHub, et copier `CLAUDE.md` et le dossier `docs/`.
+  - ✅ Terminé quand : la page par défaut de Next.js s'affiche sur `localhost:3000` et le code est sur GitHub.
+
+- [ ] **Séance 2 — Cadrage et design (2 h)**
+  - Relire la note de cadrage, les user stories, le design system et les maquettes (https://claude.ai/artifact/RmNHSDJMuRMoWSdoo4PsXr), et ajuster si besoin.
+  - Choisir 2 ou 3 photos sur Unsplash.
+  - Faire configurer par Claude Code les couleurs et les polices du design system.
+  - ✅ Terminé quand : une page test affiche les bonnes polices, couleurs et boutons.
+
+## Palier 1 — Landing page
+
+- [ ] **Séance 3 — Page de présentation (US1, US2)**
+  - ✅ Toutes les sections sont présentes et lisibles sur mobile (testé avec l'outil mobile de Chrome).
+
+- [ ] **Séance 4 — Formulaire et enregistrement (US3, US4)**
+  - Créer la table `participants` dans Supabase.
+  - ✅ Une inscription apparaît dans Supabase, et les erreurs s'affichent sous les champs.
+
+- [ ] **Séance 5 — Mineurs, doublons, places et clôture (US5, US6)**
+  - ✅ Les 4 cas sont testés et notés dans le cahier de recette.
+
+- [ ] **Séance 6 — Mise en ligne et README**
+  - Déployer sur Vercel et rédiger la première version du README.
+  - ✅ L'URL publique fonctionne sur téléphone. **Le palier 1 est livrable.**
+
+## Palier 2 — Outil organisatrice
+
+- [ ] **Séance 7 — Connexion et liste des participants (US7, US8)**
+- [ ] **Séance 8 — Saisie des notes (US9)**
+- [ ] **Séance 9 — Classement (US10)**
+  - Tester avec un jeu de notes qui contient une égalité.
+  - ✅ **Le palier 2 est livrable.**
+
+## Palier 3 — E-mails
+
+- [ ] **Séance 10 — E-mail de confirmation (US11, US14)**
+- [ ] **Séance 11 — Rappel et résultats avec les boutons (US12, US13)**
+  - ✅ **Le palier 3 est livrable.**
+
+## Finalisation
+
+- [ ] **Séance 12 — Vérifications finales**
+  - Mettre à jour la note de cadrage et le README (ce qui fonctionne et ce qui est simulé), et refaire tout le parcours.
+- [ ] **Séance 13 — Démo et marge**
+  - Enregistrer la démo vidéo du parcours principal (environ 3 minutes). Cette séance sert aussi de réserve en cas de retard.
+
+## Si le temps manque
+
+Arrêtez-vous à la fin d'un palier (séance 6 ou 9) plutôt qu'au milieu. Mettez à jour la note de cadrage en indiquant le niveau livré.

@@ -1,0 +1,101 @@
+# Cahier de recette — Le Four du Canal
+
+Ce document liste les **tests manuels** à réaliser pour vérifier que le prototype fait bien ce qui est prévu dans les user stories (`02-user-stories-et-ecrans.md`).
+
+## Comment l'utiliser
+
+1. À la fin de chaque séance, jouez les tests du palier en cours.
+2. Remplissez les colonnes **Obtenu**, **Statut** et **Date**.
+3. Statut : ✅ OK · ❌ KO (à corriger) · ⏸️ Non testé · ➖ Hors périmètre
+4. Un test KO devient la première tâche de la séance suivante. Une fois corrigé, rejouez-le et notez la nouvelle date.
+5. Pour le rendu, choisissez 2 ou 3 tests représentatifs (✅) et ajoutez si possible une capture d'écran dans `docs/captures/`.
+
+**Environnements** : `local` (votre Chromebook, `localhost:3000`) et `en ligne` (URL Vercel).
+**Appareils** : ordinateur (Chrome) + mobile (vrai téléphone, ou outil mobile de Chrome à 375 px).
+
+**Jeu de données de test** (à créer pour les tests) :
+- Participant majeur : Camille Dupont · camille.test@exemple.fr · 06 12 34 56 78 · « La Royale aux agrumes » · Autre
+- Participant mineur : Lucas Petit · lucas.test@exemple.fr · parent Marie Petit · marie.test@exemple.fr
+- Pour les e-mails : utiliser **votre propre adresse** (mode test de Resend).
+
+---
+
+## Palier 1 — Landing page et inscription
+
+| ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
+|----|----|------|--------|------------------|--------|--------|------|
+| R01 | US1 | Infos clés visibles | Ouvrir la page sur mobile | La date, le lieu et le bouton « Je m'inscris » sont visibles sans faire défiler | | ⏸️ | |
+| R02 | US1 | Bouton d'inscription | Cliquer sur « Je m'inscris » | La page descend jusqu'au formulaire | | ⏸️ | |
+| R03 | US2 | Contenu complet | Parcourir la page | Le déroulé, les 4 critères, les 3 jurés, les 3 prix et la FAQ sont présents | | ⏸️ | |
+| R04 | US1 | Affichage mobile | Afficher la page à 375 px de large | Pas de défilement horizontal, textes lisibles, boutons faciles à toucher | | ⏸️ | |
+| R05 | US3 | **Inscription valide** (parcours principal) | Remplir tous les champs avec Camille, cocher le règlement, valider | La page de confirmation affiche « Merci Camille » et le nom de la galette | | ⏸️ | |
+| R06 | US3 | Enregistrement | Après R05, ouvrir la table `participants` dans Supabase | La ligne de Camille est présente avec toutes les infos | | ⏸️ | |
+| R07 | US4 | Champs vides | Valider le formulaire vide | Un message sous chaque champ obligatoire, rien n'est enregistré | | ⏸️ | |
+| R08 | US4 | E-mail invalide | Saisir `camille@` puis valider | « Veuillez saisir un e-mail valide » sous le champ, les autres champs restent remplis | | ⏸️ | |
+| R09 | US4 | Téléphone invalide | Saisir `123` puis valider | Message d'erreur sous le champ téléphone | | ⏸️ | |
+| R10 | US3 | Règlement non accepté | Tout remplir sans cocher le règlement | Message d'erreur, inscription refusée | | ⏸️ | |
+| R11 | US4 | Doublon | Réinscrire l'adresse de Camille | « Cette adresse est déjà inscrite. », pas de 2e ligne dans Supabase | | ⏸️ | |
+| R12 | US5 | Mineur : champs parent | Cocher « J'ai moins de 18 ans » | Les champs parent et la case d'autorisation apparaissent | | ⏸️ | |
+| R13 | US5 | Mineur sans autorisation | Cocher « moins de 18 ans », remplir le parent sans cocher l'autorisation, valider | Message « autorisation obligatoire », inscription refusée | | ⏸️ | |
+| R14 | US5 | Mineur valide | Inscrire Lucas avec autorisation | Confirmation affichée, badge mineur et infos du parent enregistrés | | ⏸️ | |
+| R15 | US6 | Compteur de places | Comparer le compteur avant et après une inscription | Le nombre de places restantes baisse de 1 | | ⏸️ | |
+| R16 | US6 | Concours complet | Ajouter des inscrits de test jusqu'à 30, puis recharger la page | Le formulaire est remplacé par « Inscriptions closes » | | ⏸️ | |
+| R17 | US6 | Date dépassée | Mettre temporairement la date limite dans le passé (variable de config) | « Inscriptions closes » s'affiche | | ⏸️ | |
+| R18 | — | Version en ligne | Refaire R05 sur l'URL Vercel, depuis un téléphone | Même résultat qu'en local | | ⏸️ | |
+
+## Palier 2 — Outil organisatrice
+
+| ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
+|----|----|------|--------|------------------|--------|--------|------|
+| R19 | US7 | Accès protégé | Sans être connectée, ouvrir `/admin` | Redirection vers la page de connexion | | ⏸️ | |
+| R20 | US7 | Mauvais mot de passe | Se connecter avec un mot de passe faux | Message d'erreur clair, pas d'accès | | ⏸️ | |
+| R21 | US7 | Connexion et déconnexion | Se connecter, puis cliquer sur « Se déconnecter » | Accès à la liste, puis retour à la page de connexion | | ⏸️ | |
+| R22 | US8 | Liste des participants | Ouvrir la liste | Tous les inscrits s'affichent avec le compteur « X / 30 » | | ⏸️ | |
+| R23 | US8 | Badge mineur | Repérer Lucas dans la liste | Le badge « Mineur » est affiché | | ⏸️ | |
+| R24 | US8 | Galette déposée | Marquer une galette comme déposée | Le statut passe à « Déposée » et reste après rechargement | | ⏸️ | |
+| R25 | US8 | Suppression | Supprimer un participant de test | Une confirmation est demandée, puis la ligne disparaît et une place se libère | | ⏸️ | |
+| R26 | US9 | Saisie des notes | Saisir les notes des 3 jurés pour une galette, enregistrer | Les notes sont enregistrées et la galette apparaît comme « Notée » | | ⏸️ | |
+| R27 | US9 | Note hors limites | Saisir `12` ou `-1` | Message « Note entre 0 et 10 », rien n'est enregistré | | ⏸️ | |
+| R28 | US10 | **Calcul du total** | Saisir le jeu de notes A (ci-dessous) | Total affiché = **33,7** | | ⏸️ | |
+| R29 | US10 | **Égalité départagée** | Saisir les jeux B et C (ci-dessous) | B et C ont tous deux 31,3 : **B passe devant** (goût 8,7 contre 8,0) | | ⏸️ | |
+| R30 | US10 | Notes incomplètes | Laisser un juré sans notes pour une galette | La galette apparaît « Non classée » | | ⏸️ | |
+
+**Jeux de notes pour R28 et R29** (goût / feuilletage / visuel / originalité) :
+
+| Jeu | Pâtissière | Chef | Client | Moyennes | Total |
+|-----|------------|------|--------|----------|-------|
+| A | 9 / 9 / 8 / 8 | 9 / 8 / 9 / 7 | 9 / 9 / 8 / 8 | 9,0 / 8,7 / 8,3 / 7,7 | **33,7** |
+| B | 9 / 8 / 7 / 8 | 9 / 8 / 8 / 7 | 8 / 7 / 7 / 8 | 8,7 / 7,7 / 7,3 / 7,7 | **31,3** (31,33) |
+| C | 8 / 8 / 8 / 7 | 8 / 9 / 8 / 8 | 8 / 8 / 7 / 7 | 8,0 / 8,3 / 7,7 / 7,3 | **31,3** (31,33) |
+
+> Les totaux exacts de B et C sont tous deux 94/3 ≈ 31,33 : l'égalité est réelle, et c'est le goût qui doit les départager.
+
+## Palier 3 — E-mails
+
+| ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
+|----|----|------|--------|------------------|--------|--------|------|
+| R31 | US11 | Confirmation reçue | S'inscrire avec votre propre adresse | E-mail reçu en moins d'une minute, avec le prénom, la galette, la date et l'heure de dépôt | | ⏸️ | |
+| R32 | US11 | Affichage de l'e-mail | Ouvrir l'e-mail sur téléphone | Mise en page lisible, pas de texte `{{…}}` ou vide | | ⏸️ | |
+| R33 | US11 | Échec d'envoi | Mettre une clé Resend fausse dans `.env.local`, s'inscrire | L'inscription est enregistrée, l'erreur d'envoi est notée et la page n'annonce pas un e-mail envoyé | | ⏸️ | |
+| R34 | US12 | Rappel avec confirmation | Cliquer sur « Envoyer le rappel » | Une fenêtre demande confirmation avant l'envoi | | ⏸️ | |
+| R35 | US12 | Rappel reçu | Confirmer l'envoi | Résultat affiché (X envoyés / Y erreurs), e-mail reçu sur votre adresse | | ⏸️ | |
+| R36 | US13 | Résultats | Cliquer sur « Envoyer les résultats » | E-mail reçu avec le classement du podium | | ⏸️ | |
+| R37 | US14 | Honnêteté du mode test | Ouvrir la page E-mails de l'outil | Le bandeau « Mode test : e-mails envoyés uniquement à l'adresse de la développeuse » est visible | | ⏸️ | |
+
+## Tests transverses
+
+| ID | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
+|----|------|--------|------------------|--------|--------|------|
+| R38 | Aucun bouton factice | Cliquer sur chaque bouton et lien de toutes les pages | Chacun fait ce qu'il annonce, ou indique clairement qu'il est simulé | | ⏸️ | |
+| R39 | Navigation au clavier | Remplir le formulaire avec la seule touche Tab | Tous les champs sont accessibles et le focus est visible | | ⏸️ | |
+| R40 | Secrets protégés | Vérifier sur GitHub que `.env.local` n'y est pas | Le fichier est absent, seul `.env.example` est présent | | ⏸️ | |
+| R41 | README | Suivre le README sur un dossier vierge | Le projet démarre sans aide supplémentaire | | ⏸️ | |
+
+---
+
+## Bilan de recette (à remplir avant le rendu)
+
+- **Niveau livré** : …
+- **Tests OK** : … / … · **KO restants** : … (avec la raison et la prochaine étape)
+- **Tests retenus pour le rendu** : R05 (parcours principal), R11 ou R16 (cas d'erreur), R29 (classement avec égalité)
+- **Limites connues** : …
