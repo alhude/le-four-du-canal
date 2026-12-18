@@ -6,17 +6,20 @@ Chaque séance suit le même rituel :
 3. Laisser coder, puis **tester soi-même** dans le navigateur.
 4. Noter les tests dans `docs/05-cahier-de-recette.md`.
 5. Faire un **commit** et l'envoyer sur GitHub (« fais un commit et pousse sur GitHub »).
-6. Cocher la séance ci-dessous.
+6. Noter le temps réel de la séance.
+7. Cocher la séance ci-dessous.
 
 ## Préparation
 
 - [x] **Séance 1 — Installation (2 h)**
+  - Temps prévu : 2 h · Temps réel : 40 min
   - Activer Linux sur le Chromebook (déjà fait) et installer Node.js et Git.
   - Créer les comptes gratuits Vercel, Supabase et Resend (avec GitHub).
   - Créer le projet Next.js, le premier dépôt GitHub, et copier `CLAUDE.md` et le dossier `docs/`.
   - ✅ Terminé quand : la page par défaut de Next.js s'affiche sur `localhost:3000` et le code est sur GitHub.
 
 - [x] **Séance 2 — Cadrage et design (2 h)**
+  - Temps prévu : 2 h · Temps réel : 1 h
   - Relire la note de cadrage, les user stories, le design system et les maquettes (https://claude.ai/artifact/RmNHSDJMuRMoWSdoo4PsXr), et ajuster si besoin.
   - Choisir 2 ou 3 photos sur Unsplash.
   - Faire configurer par Claude Code les couleurs et les polices du design system.
@@ -25,39 +28,50 @@ Chaque séance suit le même rituel :
 ## Palier 1 — Landing page
 
 - [ ] **Séance 3 — Page de présentation (US1, US2)**
+  - Temps prévu : 2 h · Temps réel : …
   - ✅ Toutes les sections sont présentes et lisibles sur mobile (testé avec l'outil mobile de Chrome).
 
 - [ ] **Séance 4 — Formulaire et enregistrement (US3, US4)**
+  - Temps prévu : 2 h · Temps réel : …
   - Créer la table `participants` dans Supabase.
   - ✅ Une inscription apparaît dans Supabase, et les erreurs s'affichent sous les champs.
 
 - [ ] **Séance 5 — Mineurs, doublons, places et clôture (US5, US6)**
+  - Temps prévu : 2 h · Temps réel : …
   - ✅ Les 4 cas sont testés et notés dans le cahier de recette.
 
 - [ ] **Séance 6 — Mise en ligne et README**
+  - Temps prévu : 2 h · Temps réel : …
   - Déployer sur Vercel et rédiger la première version du README.
   - ✅ L'URL publique fonctionne sur téléphone. **Le palier 1 est livrable.**
 
 ## Palier 2 — Outil organisatrice
 
 - [ ] **Séance 7 — Connexion et liste des participants (US7, US8)**
+  - Temps prévu : 2 h · Temps réel : …
 - [ ] **Séance 8 — Saisie des notes (US9)**
+  - Temps prévu : 2 h · Temps réel : …
 - [ ] **Séance 9 — Classement (US10)**
+  - Temps prévu : 2 h · Temps réel : …
   - Tester avec un jeu de notes qui contient une égalité.
   - ✅ **Le palier 2 est livrable.**
 
 ## Palier 3 — E-mails
 
 - [ ] **Séance 10 — E-mail de confirmation (US11, US14)**
+  - Temps prévu : 2 h · Temps réel : …
 - [ ] **Séance 11 — Rappel et résultats avec les boutons (US12, US13)**
+  - Temps prévu : 2 h · Temps réel : …
   - ✅ **Le palier 3 est livrable.**
 
 ## Finalisation
 
 - [ ] **Séance 12 — Vérifications finales**
+  - Temps prévu : 2 h · Temps réel : …
   - Mettre à jour la note de cadrage et le README (ce qui fonctionne et ce qui est simulé), et refaire tout le parcours.
   - Supprimer la page de test du design (`app/design/`), avant la démo, et retirer sa mention du README.
 - [ ] **Séance 13 — Démo et marge**
+  - Temps prévu : 2 h · Temps réel : …
   - Enregistrer la démo vidéo du parcours principal (environ 3 minutes). Cette séance sert aussi de réserve en cas de retard.
 
 ## Si le temps manque
