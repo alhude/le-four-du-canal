@@ -10,13 +10,13 @@ Chaque séance suit le même rituel :
 
 ## Préparation
 
-- [ ] **Séance 1 — Installation (2 h)**
+- [x] **Séance 1 — Installation (2 h)**
   - Activer Linux sur le Chromebook (déjà fait) et installer Node.js et Git.
   - Créer les comptes gratuits Vercel, Supabase et Resend (avec GitHub).
   - Créer le projet Next.js, le premier dépôt GitHub, et copier `CLAUDE.md` et le dossier `docs/`.
   - ✅ Terminé quand : la page par défaut de Next.js s'affiche sur `localhost:3000` et le code est sur GitHub.
 
-- [ ] **Séance 2 — Cadrage et design (2 h)**
+- [x] **Séance 2 — Cadrage et design (2 h)**
   - Relire la note de cadrage, les user stories, le design system et les maquettes (https://claude.ai/artifact/RmNHSDJMuRMoWSdoo4PsXr), et ajuster si besoin.
   - Choisir 2 ou 3 photos sur Unsplash.
   - Faire configurer par Claude Code les couleurs et les polices du design system.
@@ -56,6 +56,7 @@ Chaque séance suit le même rituel :
 
 - [ ] **Séance 12 — Vérifications finales**
   - Mettre à jour la note de cadrage et le README (ce qui fonctionne et ce qui est simulé), et refaire tout le parcours.
+  - Supprimer la page de test du design (`app/design/`), avant la démo, et retirer sa mention du README.
 - [ ] **Séance 13 — Démo et marge**
   - Enregistrer la démo vidéo du parcours principal (environ 3 minutes). Cette séance sert aussi de réserve en cas de retard.
 

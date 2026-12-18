@@ -1,26 +1,244 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Design system — Le Four du Canal (voir docs/04-design-system.md)
+  Chaque couleur ci-dessous devient utilisable dans Tailwind :
+  par exemple bg-creme, text-texte, border-sable, bg-brun…
+*/
+@theme {
+  /* Couleurs */
+  --color-creme: #fbf6ec; /* Fond des pages */
+  --color-farine: #ffffff; /* Cartes et formulaires */
+  --color-pate: #f3e6cf; /* Sections alternées, FAQ */
+  --color-dore: #c9962b; /* Décoratif uniquement (jamais pour du texte) */
+  --color-brun: #8a5a1f; /* Boutons et liens (brun feuilletage) */
+  --color-brun-cuit: #6e4515; /* Survol et appui */
+  --color-texte: #3b2a1a; /* Titres et texte courant (brun foncé) */
+  --color-texte-doux: #6b5744; /* Aides, légendes, bordure des champs (brun doux) */
+  --color-sable: #e2d3b8; /* Séparateurs (trop pâle pour les champs) */
+  --color-succes: #3f7a4a; /* Vert sauge */
+  --color-erreur: #b3261e; /* Rouge cerise */
+
+  /* Polices (chargées dans app/layout.tsx) */
+  --font-titre: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+
+  /* Arrondis */
+  --radius-champ: 8px;
+  --radius-bouton: 12px;
+  --radius-carte: 16px;
+
+  /* Ombre des cartes */
+  --shadow-carte: 0 2px 12px rgba(59, 42, 26, 0.08);
+
+  /* Largeur maximale du contenu */
+  --container-contenu: 1120px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------- Styles de base ---------- */
+@layer base {
+  html {
+    color-scheme: light;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-creme);
+    color: var(--color-texte);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 600;
+    color: var(--color-texte);
+    line-height: 1.2;
+  }
+  h1 {
+    font-size: 36px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  h3 {
+    font-size: 20px;
+  }
+
+  /* Ordinateur (à partir de 768 px de large) */
+  @media (min-width: 768px) {
+    body {
+      font-size: 18px;
+    }
+    h1 {
+      font-size: 56px;
+    }
+    h2 {
+      font-size: 36px;
+    }
+    h3 {
+      font-size: 24px;
+    }
+  }
+
+  a {
+    color: var(--color-brun);
+    text-decoration: underline;
+  }
+  a:hover {
+    color: var(--color-brun-cuit);
+  }
+
+  /* Contour de focus bien visible pour la navigation au clavier */
+  :focus-visible {
+    outline: 3px solid var(--color-brun);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Composants réutilisables ---------- */
+@layer components {
+  .conteneur {
+    width: 100%;
+    max-width: var(--container-contenu);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  .texte-petit {
+    font-size: 14px;
+  }
+
+  /* Boutons : hauteur 48 px, arrondi 12 px */
+  .btn-principal,
+  .btn-secondaire,
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-bouton);
+    border: 2px solid transparent;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .btn-principal {
+    background: var(--color-brun);
+    border-color: var(--color-brun);
+    color: #ffffff;
+  }
+  .btn-principal:hover,
+  .btn-principal:active {
+    background: var(--color-brun-cuit);
+    border-color: var(--color-brun-cuit);
+    color: #ffffff;
+  }
+  .btn-secondaire {
+    background: transparent;
+    border-color: var(--color-brun);
+    color: var(--color-brun);
+  }
+  .btn-secondaire:hover,
+  .btn-secondaire:active {
+    border-color: var(--color-brun-cuit);
+    color: var(--color-brun-cuit);
+  }
+  .btn-danger {
+    background: transparent;
+    border-color: var(--color-erreur);
+    color: var(--color-erreur);
+  }
+  .btn-danger:hover,
+  .btn-danger:active {
+    background: var(--color-erreur);
+    color: #ffffff;
+  }
+
+  /* Champ de formulaire : hauteur 48 px, bordure sable, arrondi 8 px */
+  .libelle {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .champ {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    background: var(--color-farine);
+    color: var(--color-texte);
+    border: 1px solid var(--color-texte-doux); /* Brun doux : visible sur fond blanc */
+    border-radius: var(--radius-champ);
+  }
+  .champ:focus {
+    border-color: var(--color-brun);
+  }
+  .champ[aria-invalid="true"] {
+    border-color: var(--color-erreur);
+  }
+  .message-erreur {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-erreur);
+  }
+  .aide {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-texte-doux);
+  }
+
+  /* Case à cocher : 20 px, libellé cliquable (zone d'au moins 44 px) */
+  .case {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .case input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--color-brun);
+  }
+
+  /* Carte : fond blanc, arrondi 16 px, ombre légère, marge intérieure 24 px */
+  .carte {
+    background: var(--color-farine);
+    border-radius: var(--radius-carte);
+    box-shadow: var(--shadow-carte);
+    padding: 24px;
+  }
+
+  /* Badge : petite pastille arrondie */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--color-pate);
+    color: var(--color-texte);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Bandeau d'info : fond pâte avec une icône */
+  .bandeau-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--radius-bouton);
+    background: var(--color-pate);
+    color: var(--color-texte);
+  }
 }

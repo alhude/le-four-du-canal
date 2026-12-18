@@ -20,6 +20,16 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 
 ---
 
+## Séance 2 — Design system (page test `/design`)
+
+| ID | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
+|----|------|--------|------------------|--------|--------|------|
+| D01 | Polices | Ouvrir `localhost:3000/design` | Les titres sont en Fraunces (police à empattements), le texte en Inter | Titres en Fraunces, texte en Inter | ✅ | 18/12/2026 |
+| D02 | Couleurs | Comparer les pastilles avec `docs/04-design-system.md` | Les 11 couleurs sont présentes, fond de page crème | Les 11 couleurs sont conformes, fond crème | ✅ | 18/12/2026 |
+| D03 | Boutons | Survoler les 3 boutons, puis les parcourir avec la touche Tab | Le bouton principal devient brun cuit au survol, le contour de focus est visible | Survol brun cuit et contour de focus visibles | ✅ | 18/12/2026 |
+| D04 | Champ en erreur | Regarder le champ « E-mail » | Bordure rouge et message d'erreur sous le champ | Bordure rouge et message sous le champ | ✅ | 18/12/2026 |
+| D05 | Affichage mobile | Outil mobile de Chrome à 375 px | Pas de défilement horizontal, textes lisibles, couleurs en 2 colonnes | Pas de défilement horizontal, textes lisibles. Pas d'effet de survol en mode mobile : normal sur écran tactile (l'effet n'apparaît qu'au moment de l'appui) | ✅ | 18/12/2026 |
+
 ## Palier 1 — Landing page et inscription
 
 | ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
@@ -62,11 +72,11 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 
 **Jeux de notes pour R28 et R29** (goût / feuilletage / visuel / originalité) :
 
-| Jeu | Pâtissière | Chef | Client | Moyennes | Total |
+| Jeu | Pâtissière | Client | Chef | Moyennes | Total |
 |-----|------------|------|--------|----------|-------|
-| A | 9 / 9 / 8 / 8 | 9 / 8 / 9 / 7 | 9 / 9 / 8 / 8 | 9,0 / 8,7 / 8,3 / 7,7 | **33,7** |
-| B | 9 / 8 / 7 / 8 | 9 / 8 / 8 / 7 | 8 / 7 / 7 / 8 | 8,7 / 7,7 / 7,3 / 7,7 | **31,3** (31,33) |
-| C | 8 / 8 / 8 / 7 | 8 / 9 / 8 / 8 | 8 / 8 / 7 / 7 | 8,0 / 8,3 / 7,7 / 7,3 | **31,3** (31,33) |
+| A | 9 / 9 / 8 / 8 | 9 / 9 / 8 / 8 | 9 / 8 / 9 / 7 | 9,0 / 8,7 / 8,3 / 7,7 | **33,7** |
+| B | 9 / 8 / 7 / 8 | 8 / 7 / 7 / 8 | 9 / 8 / 8 / 7 | 8,7 / 7,7 / 7,3 / 7,7 | **31,3** (31,33) |
+| C | 8 / 8 / 8 / 7 | 8 / 8 / 7 / 7 | 8 / 9 / 8 / 8 | 8,0 / 8,3 / 7,7 / 7,3 | **31,3** (31,33) |
 
 > Les totaux exacts de B et C sont tous deux 94/3 ≈ 31,33 : l'égalité est réelle, et c'est le goût qui doit les départager.
 
