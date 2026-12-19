@@ -47,8 +47,9 @@ Chaque séance suit le même rituel :
 
 ## Palier 2 — Outil organisatrice
 
-- [ ] **Séance 7 — Connexion et liste des participants (US7, US8)**
-  - Temps prévu : 2 h · Temps réel : …
+- [x] **Séance 7 — Connexion et liste des participants (US7, US8)**
+  - Temps prévu : 2 h · Temps réel : 25 min
+  - ✅ L'outil est réservé à l'organisatrice, et les tests R19 à R25 sont conformes.
 - [ ] **Séance 8 — Saisie des notes (US9)**
   - Temps prévu : 2 h · Temps réel : …
 - [ ] **Séance 9 — Classement (US10)**

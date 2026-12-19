@@ -12,8 +12,9 @@ Le concours est fictif, mais les inscriptions sont réellement enregistrées : u
 Prérequis : Node.js, npm et un compte Supabase gratuit.
 
 1. Créer un projet sur [Supabase](https://supabase.com), puis exécuter dans son éditeur SQL le contenu de `supabase/participants.sql`, puis celui de `supabase/limite-places.sql`.
-2. Copier `.env.example` sous le nom `.env.local` et y remplir l'adresse du projet et la clé secrète. Ce fichier ne doit jamais aller sur GitHub.
-3. Installer et lancer :
+2. Dans Supabase, créer le compte de l'organisatrice (**Authentication > Users > Add user**, avec **Auto Confirm User**), puis désactiver **Allow new users to sign up** dans les réglages de connexion.
+3. Copier `.env.example` sous le nom `.env.local` et y remplir les quatre réglages : adresse du projet, clé secrète, clé publique et e-mail de l'organisatrice. Ce fichier ne doit jamais aller sur GitHub.
+4. Installer et lancer :
 
 ```bash
 npm install
@@ -30,21 +31,23 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Pages** `/merci` (confirmation) et `/reglement` (texte simple, sans validation juridique).
 - **Mineurs** : la case « J'ai moins de 18 ans » rend obligatoires le nom et l'e-mail d'un parent, ainsi que son autorisation.
 - **Places et clôture** : le nombre de places restantes est lu dans Supabase à chaque visite. Le formulaire est remplacé par « Inscriptions closes » à 30 inscrits ou à la fin du dimanche 3 janvier 2027 (heure de Paris). La date se règle dans `lib/concours.ts`.
+- **Outil de l'organisatrice** (`/admin`) : accès par e-mail et mot de passe, pour un seul compte. Il affiche la liste des participants et le compteur « X / 30 », et permet de marquer une galette comme déposée ou de supprimer une inscription après confirmation.
 - **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher, et un bandeau en haut de chaque page indique que le concours est fictif.
-- **Pas encore fait** : outil de l'organisatrice (séances 7 à 9), e-mails (séances 10 et 11).
+- **Pas encore fait** : notes du jury (séance 8), classement (séance 9), e-mails (séances 10 et 11).
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
 ## Limites connues
 
 - Le site en ligne et la version locale utilisent la **même base de données** : un essai sur l'un compte aussi sur l'autre.
 - Aucun e-mail n'est envoyé pour le moment, et la page de confirmation l'indique.
+- Pas de récupération de mot de passe dans l'outil : il se change dans Supabase.
 - Pas de liste d'attente ni de désinscription en ligne.
 - Les données ne s'effacent pas toutes seules : l'organisatrice doit les supprimer un mois après l'événement.
 
 ## Mettre en ligne
 
 1. Sur [Vercel](https://vercel.com), importer le dépôt GitHub.
-2. Ajouter `SUPABASE_URL` et `SUPABASE_SECRET_KEY` dans **Environment Variables**, avec les valeurs de `.env.local`.
+2. Ajouter `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_PUBLISHABLE_KEY` et `ORGANISATRICE_EMAIL` dans **Environment Variables**, avec les valeurs de `.env.local`.
 3. Cliquer sur **Deploy**. Ensuite, chaque envoi sur la branche `main` de GitHub met le site à jour.
 
 Après un changement de réglage dans Vercel, il faut relancer un déploiement pour qu'il soit pris en compte.

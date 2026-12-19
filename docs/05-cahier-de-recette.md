@@ -60,13 +60,13 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 
 | ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
 |----|----|------|--------|------------------|--------|--------|------|
-| R19 | US7 | Accès protégé | Sans être connectée, ouvrir `/admin` | Redirection vers la page de connexion | | ⏸️ | |
-| R20 | US7 | Mauvais mot de passe | Se connecter avec un mot de passe faux | Message d'erreur clair, pas d'accès | | ⏸️ | |
-| R21 | US7 | Connexion et déconnexion | Se connecter, puis cliquer sur « Se déconnecter » | Accès à la liste, puis retour à la page de connexion | | ⏸️ | |
-| R22 | US8 | Liste des participants | Ouvrir la liste | Tous les inscrits s'affichent avec le compteur « X / 30 » | | ⏸️ | |
-| R23 | US8 | Badge mineur | Repérer Lucas dans la liste | Le badge « Mineur » est affiché | | ⏸️ | |
-| R24 | US8 | Galette déposée | Marquer une galette comme déposée | Le statut passe à « Déposée » et reste après rechargement | | ⏸️ | |
-| R25 | US8 | Suppression | Supprimer un participant de test | Une confirmation est demandée, puis la ligne disparaît et une place se libère | | ⏸️ | |
+| R19 | US7 | Accès protégé | Sans être connectée, ouvrir `/admin` | Redirection vers la page de connexion | Conforme | ✅ | 19/12/2026 |
+| R20 | US7 | Mauvais mot de passe | Se connecter avec un mot de passe faux | Message d'erreur clair, pas d'accès | Conforme | ✅ | 19/12/2026 |
+| R21 | US7 | Connexion et déconnexion | Se connecter, puis cliquer sur « Se déconnecter » | Accès à la liste, puis retour à la page de connexion | Conforme | ✅ | 19/12/2026 |
+| R22 | US8 | Liste des participants | Ouvrir la liste | Tous les inscrits s'affichent avec le compteur « X / 30 » | Conforme | ✅ | 19/12/2026 |
+| R23 | US8 | Badge mineur | Repérer Lucas dans la liste | Le badge « Mineur » est affiché | Conforme | ✅ | 19/12/2026 |
+| R24 | US8 | Galette déposée | Marquer une galette comme déposée | Le statut passe à « Déposée » et reste après rechargement | Conforme | ✅ | 19/12/2026 |
+| R25 | US8 | Suppression | Supprimer un participant de test | Une confirmation est demandée, puis la ligne disparaît et une place se libère | Conforme | ✅ | 19/12/2026 |
 | R26 | US9 | Saisie des notes | Saisir les notes des 3 jurés pour une galette, enregistrer | Les notes sont enregistrées et la galette apparaît comme « Notée » | | ⏸️ | |
 | R27 | US9 | Note hors limites | Saisir `12` ou `-1` | Message « Note entre 0 et 10 », rien n'est enregistré | | ⏸️ | |
 | R28 | US10 | **Calcul du total** | Saisir le jeu de notes A (ci-dessous) | Total affiché = **33,7** | | ⏸️ | |
