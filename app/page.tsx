@@ -114,11 +114,11 @@ function Accueil() {
       <div className="relative aspect-[4/3] overflow-hidden rounded-carte">
         <Image
           src="/images/galette.jpg"
-          alt="Tourte dorée à la pâte tressée, posée sur une planche en bois et entourée d'amandes"
+          alt="Galette des rois feuilletée et dorée, surmontée d'une couronne"
           fill
           preload
           sizes="(min-width: 1120px) 520px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover object-left"
         />
       </div>
     </section>
@@ -371,7 +371,7 @@ function PiedDePage() {
       <div className="conteneur texte-petit flex flex-col gap-2 py-8 text-texte-doux">
         <p className="font-semibold text-texte">{boutique.nom}</p>
         <p>Projet de formation : boutique et coordonnées fictives.</p>
-        <p>Photos : Ekaterina Bolovtsova (Pexels) et Minza Polat (Unsplash).</p>
+        <p>Photos : Hellio42 (Pixabay) et Minza Polat (Unsplash).</p>
       </div>
     </footer>
   );

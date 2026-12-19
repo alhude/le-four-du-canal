@@ -54,7 +54,7 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R16 | US6 | Concours complet | Ajouter des inscrits de test jusqu'à 30, puis recharger la page | Le formulaire est remplacé par « Inscriptions closes » | Conforme | ✅ | 19/12/2026 |
 | R16b | US6 | Dernière place (test technique, fait par Claude Code) | Envoyer 5 inscriptions en même temps à la base quand il reste 1 place | Une seule est acceptée, le total reste à 30 | 1 acceptée, 4 refusées, total 30 | ✅ | 19/12/2026 |
 | R17 | US6 | Date dépassée | Mettre temporairement la date limite dans le passé (variable de config) | « Inscriptions closes » s'affiche | Conforme | ✅ | 19/12/2026 |
-| R18 | — | Version en ligne | Refaire R05 sur l'URL Vercel, depuis un téléphone | Même résultat qu'en local | | ⏸️ | |
+| R18 | — | Version en ligne | Refaire R05 sur l'URL Vercel, depuis un téléphone | Même résultat qu'en local | Conforme, testé sur téléphone | ✅ | 19/12/2026 |
 
 ## Palier 2 — Outil organisatrice
 
@@ -101,8 +101,8 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 |----|------|--------|------------------|--------|--------|------|
 | R38 | Aucun bouton factice | Cliquer sur chaque bouton et lien de toutes les pages | Chacun fait ce qu'il annonce, ou indique clairement qu'il est simulé | | ⏸️ | |
 | R39 | Navigation au clavier | Remplir le formulaire avec la seule touche Tab | Tous les champs sont accessibles et le focus est visible | | ⏸️ | |
-| R40 | Secrets protégés | Vérifier sur GitHub que `.env.local` n'y est pas | Le fichier est absent, seul `.env.example` est présent | | ⏸️ | |
-| R41 | README | Suivre le README sur un dossier vierge | Le projet démarre sans aide supplémentaire | | ⏸️ | |
+| R40 | Secrets protégés | Vérifier sur GitHub que `.env.local` n'y est pas | Le fichier est absent, seul `.env.example` est présent | `.env.local` absent, `.env.example` présent, aucune clé dans l'historique (vérifié par Claude Code) | ✅ | 19/12/2026 |
+| R41 | README | Suivre le README sur un dossier vierge | Le projet démarre sans aide supplémentaire | Copie neuve installée et lancée avec succès, avec la base Supabase existante (vérifié par Claude Code) | ✅ | 19/12/2026 |
 
 ---
 

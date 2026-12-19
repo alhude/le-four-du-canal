@@ -3,6 +3,10 @@
 Projet de formation (UNCODE SCHOOL) : landing page d'inscription au concours, outil pour l'organisatrice et e-mails.
 Le cadrage complet est dans le dossier `docs/`.
 
+**Site en ligne : [le-four-du-canal.vercel.app](https://le-four-du-canal.vercel.app)**
+
+Le concours est fictif, mais les inscriptions sont réellement enregistrées : utilisez des informations inventées.
+
 ## Lancer le projet
 
 Prérequis : Node.js, npm et un compte Supabase gratuit.
@@ -26,14 +30,30 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Pages** `/merci` (confirmation) et `/reglement` (texte simple, sans validation juridique).
 - **Mineurs** : la case « J'ai moins de 18 ans » rend obligatoires le nom et l'e-mail d'un parent, ainsi que son autorisation.
 - **Places et clôture** : le nombre de places restantes est lu dans Supabase à chaque visite. Le formulaire est remplacé par « Inscriptions closes » à 30 inscrits ou à la fin du dimanche 3 janvier 2027 (heure de Paris). La date se règle dans `lib/concours.ts`.
-- **Pas encore fait** : mise en ligne (séance 6), outil de l'organisatrice (séances 7 à 9), e-mails (séances 10 et 11).
+- **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher.
+- **Pas encore fait** : outil de l'organisatrice (séances 7 à 9), e-mails (séances 10 et 11).
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
+
+## Limites connues
+
+- Le site en ligne et la version locale utilisent la **même base de données** : un essai sur l'un compte aussi sur l'autre.
+- Aucun e-mail n'est envoyé pour le moment, et la page de confirmation l'indique.
+- Pas de liste d'attente ni de désinscription en ligne.
+- Les données ne s'effacent pas toutes seules : l'organisatrice doit les supprimer un mois après l'événement.
+
+## Mettre en ligne
+
+1. Sur [Vercel](https://vercel.com), importer le dépôt GitHub.
+2. Ajouter `SUPABASE_URL` et `SUPABASE_SECRET_KEY` dans **Environment Variables**, avec les valeurs de `.env.local`.
+3. Cliquer sur **Deploy**. Ensuite, chaque envoi sur la branche `main` de GitHub met le site à jour.
+
+Après un changement de réglage dans Vercel, il faut relancer un déploiement pour qu'il soit pris en compte.
 
 ## Crédits photos
 
 Photos rangées dans `public/images/` :
 
-- `galette.jpg` : Ekaterina Bolovtsova, sur [Pexels](https://www.pexels.com) (licence Pexels)
+- `galette.jpg` : Hellio42, sur [Pixabay](https://pixabay.com) (licence Pixabay)
 - `boulangerie.jpg` : Minza Polat, sur [Unsplash](https://unsplash.com) (licence Unsplash)
 
 ## Stack
