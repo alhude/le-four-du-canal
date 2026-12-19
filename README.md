@@ -5,7 +5,11 @@ Le cadrage complet est dans le dossier `docs/`.
 
 ## Lancer le projet
 
-Prérequis : Node.js et npm.
+Prérequis : Node.js, npm et un compte Supabase gratuit.
+
+1. Créer un projet sur [Supabase](https://supabase.com), puis exécuter le contenu de `supabase/participants.sql` dans son éditeur SQL.
+2. Copier `.env.example` sous le nom `.env.local` et y remplir l'adresse du projet et la clé secrète. Ce fichier ne doit jamais aller sur GitHub.
+3. Installer et lancer :
 
 ```bash
 npm install
@@ -18,8 +22,9 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 
 - **Design system** configuré (polices Fraunces et Inter, couleurs, boutons, champs, cartes) : voir la page de test [http://localhost:3000/design](http://localhost:3000/design). Cette page sera supprimée à la séance 12, avant la démo.
 - **Page de présentation du concours** (page d'accueil) : date et lieu, déroulé, critères, jury, prix, FAQ et infos pratiques. Les textes du concours se modifient surtout dans `lib/concours.ts`.
-- **Pas encore d'inscription en ligne** : le bouton « Je m'inscris » mène à un encart qui l'indique. Le formulaire arrive à la séance 4.
-- Pas encore de compteur de places, de base de données ni d'e-mails.
+- **Inscription** : le formulaire enregistre les participants majeurs dans Supabase. Les erreurs s'affichent sous les champs, la saisie est conservée et un e-mail déjà inscrit est refusé.
+- **Pages** `/merci` (confirmation) et `/reglement` (texte simple, sans validation juridique).
+- **Pas encore fait** : inscription des mineurs, compteur de places, limite de 30 places et date de clôture (séance 5), e-mails (séance 10).
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
 ## Crédits photos

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Couronne } from "@/app/couronne";
+import { FormulaireInscription } from "@/app/formulaire-inscription";
 import {
   boutique,
   concours,
@@ -70,24 +72,6 @@ function EnTete() {
         </nav>
       </div>
     </header>
-  );
-}
-
-function Couronne() {
-  return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className="shrink-0 text-dore"
-      aria-hidden="true"
-    >
-      <path d="M3 10l3 7h12l3-7-5 3-4-6-4 6z" />
-      <path d="M6 20h12" />
-    </svg>
   );
 }
 
@@ -224,25 +208,27 @@ function Prix() {
   );
 }
 
-// Séance 4 : cet encart sera remplacé par le vrai formulaire.
 function Inscription() {
   return (
     <section id="inscription" className="conteneur py-12 md:py-16">
-      <div className="carte mx-auto flex max-w-[720px] flex-col gap-4">
+      <div className="carte mx-auto flex max-w-[720px] flex-col gap-6">
         <h2>Inscription</h2>
-        <div className="bandeau-info">
+        <p className="text-base text-texte-doux">
+          Gratuit · une galette par personne · tous les champs sont
+          obligatoires.
+        </p>
+        {/* Séance 5 : à retirer quand la case « moins de 18 ans » existera. */}
+        <div className="bandeau-info text-base">
           <span aria-hidden="true" className="text-xl text-dore">
             ★
           </span>
           <p>
-            <strong>Le formulaire ouvre bientôt.</strong> Il n&apos;est pas
-            encore possible de s&apos;inscrire en ligne.
+            <strong>Vous avez moins de 18 ans ?</strong> Ce formulaire est pour
+            l&apos;instant réservé aux majeurs. L&apos;inscription des mineurs,
+            avec l&apos;accord d&apos;un parent, arrive bientôt.
           </p>
         </div>
-        <p className="text-base text-texte-doux">
-          L&apos;inscription sera gratuite, avec une galette par personne.
-          Préparez le nom de votre galette et sa garniture !
-        </p>
+        <FormulaireInscription />
       </div>
     </section>
   );

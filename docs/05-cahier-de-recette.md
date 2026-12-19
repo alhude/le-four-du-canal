@@ -35,17 +35,18 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
 |----|----|------|--------|------------------|--------|--------|------|
 | R01 | US1 | Infos clés visibles | Ouvrir la page sur mobile | La date, le lieu et le bouton « Je m'inscris » sont visibles sans faire défiler | Conforme | ✅ | 19/12/2026 |
-| R02 | US1 | Bouton d'inscription | Cliquer sur « Je m'inscris » | La page descend jusqu'au formulaire | La page descend jusqu'à l'encart « Le formulaire ouvre bientôt ». À rejouer à la séance 4 avec le vrai formulaire | ✅ | 19/12/2026 |
+| R02 | US1 | Bouton d'inscription | Cliquer sur « Je m'inscris » | La page descend jusqu'au formulaire | Rejoué à la séance 4 : la page descend jusqu'au vrai formulaire | ✅ | 19/12/2026 |
 | R03 | US2 | Contenu complet | Parcourir la page | Le déroulé, les 4 critères, les 3 jurés, les 3 prix et la FAQ sont présents | Conforme | ✅ | 19/12/2026 |
 | R04 | US1 | Affichage mobile | Afficher la page à 375 px de large | Pas de défilement horizontal, textes lisibles, boutons faciles à toucher | Conforme | ✅ | 19/12/2026 |
 | R04b | US1 | Menu fixe (ordinateur) | Faire défiler la page, cliquer sur un lien du menu, puis sur le nom de la boutique | Le menu reste visible en haut, le titre de la section n'est pas caché, le nom ramène en haut de la page | Conforme | ✅ | 19/12/2026 |
-| R05 | US3 | **Inscription valide** (parcours principal) | Remplir tous les champs avec Camille, cocher le règlement, valider | La page de confirmation affiche « Merci Camille » et le nom de la galette | | ⏸️ | |
-| R06 | US3 | Enregistrement | Après R05, ouvrir la table `participants` dans Supabase | La ligne de Camille est présente avec toutes les infos | | ⏸️ | |
-| R07 | US4 | Champs vides | Valider le formulaire vide | Un message sous chaque champ obligatoire, rien n'est enregistré | | ⏸️ | |
-| R08 | US4 | E-mail invalide | Saisir `camille@` puis valider | « Veuillez saisir un e-mail valide » sous le champ, les autres champs restent remplis | | ⏸️ | |
-| R09 | US4 | Téléphone invalide | Saisir `123` puis valider | Message d'erreur sous le champ téléphone | | ⏸️ | |
-| R10 | US3 | Règlement non accepté | Tout remplir sans cocher le règlement | Message d'erreur, inscription refusée | | ⏸️ | |
-| R11 | US4 | Doublon | Réinscrire l'adresse de Camille | « Cette adresse est déjà inscrite. », pas de 2e ligne dans Supabase | | ⏸️ | |
+| R05 | US3 | **Inscription valide** (parcours principal) | Remplir tous les champs avec Camille, cocher le règlement, valider | La page de confirmation affiche « Merci Camille » et le nom de la galette | Conforme | ✅ | 19/12/2026 |
+| R06 | US3 | Enregistrement | Après R05, ouvrir la table `participants` dans Supabase | La ligne de Camille est présente avec toutes les infos | Conforme | ✅ | 19/12/2026 |
+| R07 | US4 | Champs vides | Valider le formulaire vide | Un message sous chaque champ obligatoire, rien n'est enregistré | Conforme | ✅ | 19/12/2026 |
+| R08 | US4 | E-mail invalide | Saisir `camille@` puis valider | « Veuillez saisir un e-mail valide » sous le champ, les autres champs restent remplis | Conforme | ✅ | 19/12/2026 |
+| R09 | US4 | Téléphone invalide | Saisir `123` puis valider | Message d'erreur sous le champ téléphone | Conforme | ✅ | 19/12/2026 |
+| R10 | US3 | Règlement non accepté | Tout remplir sans cocher le règlement | Message d'erreur, inscription refusée | Conforme | ✅ | 19/12/2026 |
+| R11 | US4 | Doublon | Réinscrire l'adresse de Camille | « Cette adresse est déjà inscrite. », pas de 2e ligne dans Supabase | Conforme | ✅ | 19/12/2026 |
+| R11b | US3 | Lecture du règlement | Cliquer sur « Lire le règlement », puis afficher `/reglement` à 375 px de large | Le règlement s'ouvre dans un nouvel onglet, la saisie est conservée, le texte est lisible sur mobile | Conforme | ✅ | 19/12/2026 |
 | R12 | US5 | Mineur : champs parent | Cocher « J'ai moins de 18 ans » | Les champs parent et la case d'autorisation apparaissent | | ⏸️ | |
 | R13 | US5 | Mineur sans autorisation | Cocher « moins de 18 ans », remplir le parent sans cocher l'autorisation, valider | Message « autorisation obligatoire », inscription refusée | | ⏸️ | |
 | R14 | US5 | Mineur valide | Inscrire Lucas avec autorisation | Confirmation affichée, badge mineur et infos du parent enregistrés | | ⏸️ | |
