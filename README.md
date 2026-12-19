@@ -24,10 +24,10 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 
 ## Crédits photos
 
-Photos issues d'[Unsplash](https://unsplash.com) (licence Unsplash), rangées dans `public/images/` :
+Photos rangées dans `public/images/` :
 
-- `galette.jpg` : Pasquale Farro
-- `boulangerie.jpg` : Minza Polat
+- `galette.jpg` : Ekaterina Bolovtsova, sur [Pexels](https://www.pexels.com) (licence Pexels)
+- `boulangerie.jpg` : Minza Polat, sur [Unsplash](https://unsplash.com) (licence Unsplash)
 
 ## Stack
 
