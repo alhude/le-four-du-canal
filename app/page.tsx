@@ -283,6 +283,16 @@ async function FormulaireOuClos() {
       <p className="text-base text-texte-doux">
         Gratuit · une galette par personne · tous les champs sont obligatoires.
       </p>
+      <div className="bandeau-info text-base" role="note">
+        <span aria-hidden="true" className="text-xl text-dore">
+          ★
+        </span>
+        <p>
+          <strong>Projet de formation : ce concours est fictif.</strong> Vos
+          réponses sont réellement enregistrées : utilisez des informations
+          inventées.
+        </p>
+      </div>
       <PlacesRestantes places={placesRestantes} />
       <FormulaireInscription />
     </>

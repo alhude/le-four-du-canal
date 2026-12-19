@@ -37,7 +37,7 @@ Chaque séance suit le même rituel :
   - ✅ Une inscription apparaît dans Supabase, et les erreurs s'affichent sous les champs.
 
 - [x] **Séance 5 — Mineurs, doublons, places et clôture (US5, US6)**
-  - Temps prévu : 2 h · Temps réel : …
+  - Temps prévu : 2 h · Temps réel : 25 min
   - ✅ Les 4 cas sont testés et notés dans le cahier de recette.
 
 - [ ] **Séance 6 — Mise en ligne et README**

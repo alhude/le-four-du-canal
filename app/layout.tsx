@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   title: "Concours de galettes des rois — Le Four du Canal",
   description:
     "Participez au concours amateur de galettes des rois du Four du Canal : inscription gratuite, 30 places.",
+  // Concours fictif : on demande aux moteurs de recherche de ne pas l'afficher.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
