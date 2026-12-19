@@ -1,69 +1,327 @@
 import Image from "next/image";
+import {
+  boutique,
+  concours,
+  criteres,
+  deroule,
+  faq,
+  jury,
+  prix,
+} from "@/lib/concours";
 
-export default function Home() {
+// Page d'accueil du concours (US1 et US2).
+// Chaque section est un petit bloc, dans l'ordre d'affichage.
+// Les textes modifiables sont dans lib/concours.ts.
+export default function PageAccueil() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <EnTete />
+      <main>
+        <Accueil />
+        <Deroule />
+        <CriteresEtJury />
+        <Prix />
+        <Inscription />
+        <Faq />
+        <InfosPratiques />
+      </main>
+      <PiedDePage />
+    </>
+  );
+}
+
+const liens = [
+  { href: "#deroule", texte: "Déroulé" },
+  { href: "#criteres", texte: "Critères" },
+  { href: "#prix", texte: "Prix" },
+  { href: "#faq", texte: "FAQ" },
+  { href: "#infos", texte: "Infos pratiques" },
+];
+
+// Sur ordinateur, l'en-tête reste visible en haut de l'écran pendant le défilement.
+// Sur mobile, il défile avec la page pour laisser la place au contenu.
+function EnTete() {
+  return (
+    <header className="border-sable bg-creme md:sticky md:top-0 md:z-10 md:border-b">
+      <div className="conteneur flex items-center justify-between gap-6 py-3">
+        {/* « #top » ramène tout en haut de la page. */}
+        <a
+          href="#top"
+          aria-label={`${boutique.nom}, retour en haut de la page`}
+          className="flex min-h-11 items-center gap-2 font-titre text-xl font-semibold text-texte no-underline"
+        >
+          <Couronne />
+          {boutique.nom}
+        </a>
+        {/* Sur mobile, le menu est masqué : la page se parcourt en défilant. */}
+        <nav aria-label="Sections de la page" className="hidden md:block">
+          <ul className="flex gap-6 text-base">
+            {liens.map((lien) => (
+              <li key={lien.href}>
+                <a
+                  href={lien.href}
+                  className="inline-flex min-h-11 items-center"
+                >
+                  {lien.texte}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Couronne() {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      className="shrink-0 text-dore"
+      aria-hidden="true"
+    >
+      <path d="M3 10l3 7h12l3-7-5 3-4-6-4 6z" />
+      <path d="M6 20h12" />
+    </svg>
+  );
+}
+
+function Accueil() {
+  return (
+    <section className="conteneur grid items-center gap-8 pt-4 pb-12 md:grid-cols-2 md:gap-12 md:pt-8 md:pb-16">
+      <div className="flex flex-col items-start gap-4">
+        <span className="badge">Concours amateur · Gratuit</span>
+        <h1>Le grand concours de la galette des rois</h1>
+        <p className="text-texte-doux">
+          Pâtissiers amateurs, à vos rouleaux ! Présentez votre plus belle
+          galette à notre jury et tentez de remporter la fève d&apos;or.
+        </p>
+        <div className="grid w-full grid-cols-2 gap-4 text-base">
+          <p>
+            <strong>{concours.date}</strong>
+            <br />
+            <span className="text-texte-doux">{concours.horaires}</span>
+          </p>
+          <p>
+            <strong>À la boutique</strong>
+            <br />
+            <span className="text-texte-doux">{boutique.adresse}</span>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <a href="#inscription" className="btn-principal w-full md:w-auto">
+          Je m&apos;inscris
+        </a>
+        <p className="texte-petit text-texte-doux">
+          {concours.placesMax} places maximum. Clôture le {concours.cloture}, ou
+          dès que c&apos;est complet.
+        </p>
+      </div>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-carte">
+        <Image
+          src="/images/galette.jpg"
+          alt="Couronne des rois dorée, décorée de fruits confits, sur un plateau doré"
+          fill
+          preload
+          sizes="(min-width: 1120px) 520px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+    </section>
+  );
+}
+
+function Deroule() {
+  return (
+    <section id="deroule" className="bg-pate py-12 md:py-16">
+      <div className="conteneur flex flex-col gap-8">
+        <h2>Déroulé de la journée</h2>
+        <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {deroule.map((etape) => (
+            <li key={etape.heure} className="carte flex flex-col gap-2">
+              <p className="font-titre text-[28px] font-semibold text-brun">
+                {etape.heure}
+              </p>
+              <h3>{etape.titre}</h3>
+              <p className="text-base text-texte-doux">{etape.texte}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function CriteresEtJury() {
+  return (
+    <section
+      id="criteres"
+      className="conteneur grid gap-12 py-12 md:grid-cols-2 md:py-16"
+    >
+      <div className="flex flex-col gap-6">
+        <h2>Les critères</h2>
+        <p className="text-base text-texte-doux">
+          Chaque juré note 4 critères sur 10. Pour chaque critère, nous faisons
+          la moyenne des trois jurés, puis nous additionnons : le total est sur
+          40. En cas d&apos;égalité, le meilleur score en goût l&apos;emporte.
+        </p>
+        <ul className="grid grid-cols-2 gap-4 text-base">
+          {criteres.map((critere) => (
+            <li
+              key={critere}
+              className="rounded-carte border border-sable bg-farine p-4"
+            >
+              <strong>{critere}</strong>
+              <br />
+              <span className="text-texte-doux">sur 10</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-6">
+        <h2>Le jury</h2>
+        <ul className="flex flex-col gap-4 text-base">
+          {jury.map((jure) => (
+            <li key={jure.nom} className="carte">
+              <strong>{jure.nom}</strong>
+              <br />
+              <span className="text-texte-doux">{jure.role}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Prix() {
+  return (
+    <section id="prix" className="bg-texte py-12 text-farine md:py-16">
+      <div className="conteneur flex flex-col gap-8">
+        <h2 className="text-farine">Les prix à gagner</h2>
+        <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {prix.map((lot, index) => (
+            <li
+              key={lot.rang}
+              className={`flex flex-col gap-2 rounded-carte border-2 p-6 ${
+                index === 0 ? "border-dore" : "border-texte-doux"
+              }`}
+            >
+              <h3 className="flex items-center gap-2 text-farine">
+                {index === 0 && <Couronne />}
+                {lot.rang}
+              </h3>
+              <p className="text-base">{lot.texte}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+// Séance 4 : cet encart sera remplacé par le vrai formulaire.
+function Inscription() {
+  return (
+    <section id="inscription" className="conteneur py-12 md:py-16">
+      <div className="carte mx-auto flex max-w-[720px] flex-col gap-4">
+        <h2>Inscription</h2>
+        <div className="bandeau-info">
+          <span aria-hidden="true" className="text-xl text-dore">
+            ★
+          </span>
+          <p>
+            <strong>Le formulaire ouvre bientôt.</strong> Il n&apos;est pas
+            encore possible de s&apos;inscrire en ligne.
+          </p>
         </div>
-      </main>
-    </div>
+        <p className="text-base text-texte-doux">
+          L&apos;inscription sera gratuite, avec une galette par personne.
+          Préparez le nom de votre galette et sa garniture !
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-pate py-12 md:py-16">
+      <div className="conteneur">
+        <div className="mx-auto flex max-w-[720px] flex-col gap-4">
+          <h2>Questions fréquentes</h2>
+          {faq.map((item) => (
+            <details key={item.question} className="rounded-carte bg-farine">
+              <summary className="min-h-11 cursor-pointer rounded-carte px-4 py-3 font-semibold">
+                {item.question}
+              </summary>
+              <p className="px-4 pb-4 text-base break-words text-texte-doux">
+                {item.reponse}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function InfosPratiques() {
+  return (
+    <section
+      id="infos"
+      className="conteneur grid items-center gap-8 py-12 md:grid-cols-2 md:gap-12 md:py-16"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden rounded-carte">
+        <Image
+          src="/images/boulangerie.jpg"
+          alt="Vitrine de pâtisserie en bois garnie de croissants et de viennoiseries"
+          fill
+          sizes="(min-width: 1120px) 520px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="flex flex-col gap-6">
+        <h2>Infos pratiques</h2>
+        <dl className="flex flex-col gap-4 text-base">
+          <div>
+            <dt className="font-semibold">Quand ?</dt>
+            <dd className="text-texte-doux">
+              {concours.date}. Dépôt des galettes à 10 h, résultats à 17 h.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Où ?</dt>
+            <dd className="text-texte-doux">
+              {boutique.nom}, {boutique.adresse}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Une question ?</dt>
+            <dd className="break-words text-texte-doux">
+              {boutique.email}
+              <br />
+              {boutique.telephone}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function PiedDePage() {
+  return (
+    <footer className="border-t border-sable">
+      <div className="conteneur texte-petit flex flex-col gap-2 py-8 text-texte-doux">
+        <p className="font-semibold text-texte">{boutique.nom}</p>
+        <p>Projet de formation : boutique et coordonnées fictives.</p>
+        <p>Photos : Pasquale Farro et Minza Polat (Unsplash).</p>
+      </div>
+    </footer>
   );
 }

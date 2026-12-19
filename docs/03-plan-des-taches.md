@@ -27,8 +27,8 @@ Chaque séance suit le même rituel :
 
 ## Palier 1 — Landing page
 
-- [ ] **Séance 3 — Page de présentation (US1, US2)**
-  - Temps prévu : 2 h · Temps réel : …
+- [x] **Séance 3 — Page de présentation (US1, US2)**
+  - Temps prévu : 2 h · Temps réel : 35 min
   - ✅ Toutes les sections sont présentes et lisibles sur mobile (testé avec l'outil mobile de Chrome).
 
 - [ ] **Séance 4 — Formulaire et enregistrement (US3, US4)**

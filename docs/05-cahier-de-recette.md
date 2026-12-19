@@ -34,10 +34,11 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 
 | ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
 |----|----|------|--------|------------------|--------|--------|------|
-| R01 | US1 | Infos clés visibles | Ouvrir la page sur mobile | La date, le lieu et le bouton « Je m'inscris » sont visibles sans faire défiler | | ⏸️ | |
-| R02 | US1 | Bouton d'inscription | Cliquer sur « Je m'inscris » | La page descend jusqu'au formulaire | | ⏸️ | |
-| R03 | US2 | Contenu complet | Parcourir la page | Le déroulé, les 4 critères, les 3 jurés, les 3 prix et la FAQ sont présents | | ⏸️ | |
-| R04 | US1 | Affichage mobile | Afficher la page à 375 px de large | Pas de défilement horizontal, textes lisibles, boutons faciles à toucher | | ⏸️ | |
+| R01 | US1 | Infos clés visibles | Ouvrir la page sur mobile | La date, le lieu et le bouton « Je m'inscris » sont visibles sans faire défiler | Conforme | ✅ | 19/12/2026 |
+| R02 | US1 | Bouton d'inscription | Cliquer sur « Je m'inscris » | La page descend jusqu'au formulaire | La page descend jusqu'à l'encart « Le formulaire ouvre bientôt ». À rejouer à la séance 4 avec le vrai formulaire | ✅ | 19/12/2026 |
+| R03 | US2 | Contenu complet | Parcourir la page | Le déroulé, les 4 critères, les 3 jurés, les 3 prix et la FAQ sont présents | Conforme | ✅ | 19/12/2026 |
+| R04 | US1 | Affichage mobile | Afficher la page à 375 px de large | Pas de défilement horizontal, textes lisibles, boutons faciles à toucher | Conforme | ✅ | 19/12/2026 |
+| R04b | US1 | Menu fixe (ordinateur) | Faire défiler la page, cliquer sur un lien du menu, puis sur le nom de la boutique | Le menu reste visible en haut, le titre de la section n'est pas caché, le nom ramène en haut de la page | Conforme | ✅ | 19/12/2026 |
 | R05 | US3 | **Inscription valide** (parcours principal) | Remplir tous les champs avec Camille, cocher le règlement, valider | La page de confirmation affiche « Merci Camille » et le nom de la galette | | ⏸️ | |
 | R06 | US3 | Enregistrement | Après R05, ouvrir la table `participants` dans Supabase | La ligne de Camille est présente avec toutes les infos | | ⏸️ | |
 | R07 | US4 | Champs vides | Valider le formulaire vide | Un message sous chaque champ obligatoire, rien n'est enregistré | | ⏸️ | |

@@ -41,6 +41,13 @@
     color-scheme: light;
   }
 
+  /* Défilement doux vers les sections, sauf si la personne a réduit les animations */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background: var(--color-creme);
     color: var(--color-texte);
@@ -69,6 +76,10 @@
 
   /* Ordinateur (à partir de 768 px de large) */
   @media (min-width: 768px) {
+    /* Place réservée au menu fixe, pour qu'il ne cache pas le haut des sections */
+    html {
+      scroll-padding-top: 69px;
+    }
     body {
       font-size: 18px;
     }

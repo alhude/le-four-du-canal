@@ -17,8 +17,10 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 ## Ce qui fonctionne réellement
 
 - **Design system** configuré (polices Fraunces et Inter, couleurs, boutons, champs, cartes) : voir la page de test [http://localhost:3000/design](http://localhost:3000/design). Cette page sera supprimée à la séance 12, avant la démo.
-- La page d'accueil est encore celle par défaut de Next.js (la landing page arrive à la séance 3).
-- Pas encore d'inscription, de base de données ni d'e-mails.
+- **Page de présentation du concours** (page d'accueil) : date et lieu, déroulé, critères, jury, prix, FAQ et infos pratiques. Les textes du concours se modifient surtout dans `lib/concours.ts`.
+- **Pas encore d'inscription en ligne** : le bouton « Je m'inscris » mène à un encart qui l'indique. Le formulaire arrive à la séance 4.
+- Pas encore de compteur de places, de base de données ni d'e-mails.
+- L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
 ## Crédits photos
 
