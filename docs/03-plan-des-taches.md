@@ -36,7 +36,7 @@ Chaque séance suit le même rituel :
   - Créer la table `participants` dans Supabase.
   - ✅ Une inscription apparaît dans Supabase, et les erreurs s'affichent sous les champs.
 
-- [ ] **Séance 5 — Mineurs, doublons, places et clôture (US5, US6)**
+- [x] **Séance 5 — Mineurs, doublons, places et clôture (US5, US6)**
   - Temps prévu : 2 h · Temps réel : …
   - ✅ Les 4 cas sont testés et notés dans le cahier de recette.
 

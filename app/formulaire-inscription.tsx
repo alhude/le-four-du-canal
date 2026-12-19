@@ -1,8 +1,13 @@
 "use client"; // Ce composant réagit dans le navigateur (messages, bouton en attente).
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { inscrire, type EtatFormulaire } from "@/app/actions";
-import { garnitures, valeursVides } from "@/lib/validation";
+import {
+  garnitures,
+  valeursVides,
+  type Erreurs,
+  type Valeurs,
+} from "@/lib/validation";
 
 const etatInitial: EtatFormulaire = {
   essai: 0,
@@ -103,6 +108,8 @@ export function FormulaireInscription() {
           </div>
         </div>
 
+        <ChampsMineur valeurs={valeurs} erreurs={erreurs} />
+
         <div>
           <label className="case">
             <input
@@ -134,6 +141,71 @@ export function FormulaireInscription() {
         </button>
       </div>
     </form>
+  );
+}
+
+// Case « moins de 18 ans » : la cocher fait apparaître les champs du parent.
+function ChampsMineur({
+  valeurs,
+  erreurs,
+}: {
+  valeurs: Valeurs;
+  erreurs: Erreurs;
+}) {
+  const [mineur, setMineur] = useState(valeurs.mineur);
+  return (
+    <div className="flex flex-col gap-3">
+      <label className="case">
+        <input
+          type="checkbox"
+          name="mineur"
+          value="oui"
+          defaultChecked={valeurs.mineur}
+          onChange={(evenement) => setMineur(evenement.target.checked)}
+        />
+        <span>J&apos;ai moins de 18 ans</span>
+      </label>
+      {mineur && (
+        <fieldset className="rounded-carte bg-pate p-4">
+          <legend className="sr-only">Autorisation d&apos;un parent</legend>
+          <div className="flex flex-col gap-4">
+            <p>
+              L&apos;accord d&apos;un parent est nécessaire. Il doit remplir
+              cette partie.
+            </p>
+            <Champ
+              nom="parentNom"
+              libelle="Prénom et nom du parent"
+              valeur={valeurs.parentNom}
+              erreur={erreurs.parentNom}
+              autoComplete="off"
+            />
+            <Champ
+              nom="parentEmail"
+              libelle="E-mail du parent"
+              type="email"
+              valeur={valeurs.parentEmail}
+              erreur={erreurs.parentEmail}
+              autoComplete="off"
+            />
+            <div>
+              <label className="case">
+                <input
+                  type="checkbox"
+                  name="autorisation"
+                  value="oui"
+                  required
+                  defaultChecked={valeurs.autorisation}
+                  {...lienErreur("autorisation", erreurs.autorisation)}
+                />
+                <span>J&apos;autorise mon enfant à participer au concours.</span>
+              </label>
+              <MessageErreur nom="autorisation" erreur={erreurs.autorisation} />
+            </div>
+          </div>
+        </fieldset>
+      )}
+    </div>
   );
 }
 

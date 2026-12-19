@@ -7,7 +7,9 @@ export const concours = {
   date: "Samedi 9 janvier",
   horaires: "De 10 h à 17 h",
   cloture: "dimanche 3 janvier à minuit",
-  placesMax: 30,
+  // Instant exact de la clôture : fin du dimanche 3 janvier 2027, heure de Paris.
+  dateLimite: "2027-01-04T00:00:00+01:00",
+  placesMax: 30, // À changer aussi dans supabase/limite-places.sql
 };
 
 // Coordonnées fictives (projet de formation).

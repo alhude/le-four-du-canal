@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import { Couronne } from "@/app/couronne";
 import { FormulaireInscription } from "@/app/formulaire-inscription";
+import { PlacesRestantes } from "@/app/places-restantes";
 import {
   boutique,
   concours,
@@ -10,6 +12,7 @@ import {
   jury,
   prix,
 } from "@/lib/concours";
+import { lireEtatInscriptions } from "@/lib/places";
 
 // Page d'accueil du concours (US1 et US2).
 // Chaque section est un petit bloc, dans l'ordre d'affichage.
@@ -97,9 +100,12 @@ function Accueil() {
             <span className="text-texte-doux">{boutique.adresse}</span>
           </p>
         </div>
-        <a href="#inscription" className="btn-principal w-full md:w-auto">
-          Je m&apos;inscris
-        </a>
+        {/* Hauteur réservée : la page ne bouge pas quand le compteur arrive. */}
+        <div className="flex min-h-[94px] w-full flex-col items-start gap-4">
+          <Suspense fallback={<p>Chargement des places…</p>}>
+            <BoutonEtPlaces />
+          </Suspense>
+        </div>
         <p className="texte-petit text-texte-doux">
           {concours.placesMax} places maximum. Clôture le {concours.cloture}, ou
           dès que c&apos;est complet.
@@ -116,6 +122,29 @@ function Accueil() {
         />
       </div>
     </section>
+  );
+}
+
+async function BoutonEtPlaces() {
+  const { statut, placesRestantes } = await lireEtatInscriptions();
+  if (statut !== "ouvert") {
+    return (
+      <p>
+        <strong>Inscriptions closes</strong>
+        <br />
+        {statut === "complet"
+          ? `Les ${concours.placesMax} places sont prises.`
+          : "La date limite est passée."}
+      </p>
+    );
+  }
+  return (
+    <>
+      <a href="#inscription" className="btn-principal w-full md:w-auto">
+        Je m&apos;inscris
+      </a>
+      <PlacesRestantes places={placesRestantes} />
+    </>
   );
 }
 
@@ -212,25 +241,51 @@ function Inscription() {
   return (
     <section id="inscription" className="conteneur py-12 md:py-16">
       <div className="carte mx-auto flex max-w-[720px] flex-col gap-6">
-        <h2>Inscription</h2>
-        <p className="text-base text-texte-doux">
-          Gratuit · une galette par personne · tous les champs sont
-          obligatoires.
-        </p>
-        {/* Séance 5 : à retirer quand la case « moins de 18 ans » existera. */}
-        <div className="bandeau-info text-base">
-          <span aria-hidden="true" className="text-xl text-dore">
-            ★
-          </span>
-          <p>
-            <strong>Vous avez moins de 18 ans ?</strong> Ce formulaire est pour
-            l&apos;instant réservé aux majeurs. L&apos;inscription des mineurs,
-            avec l&apos;accord d&apos;un parent, arrive bientôt.
-          </p>
-        </div>
-        <FormulaireInscription />
+        <Suspense
+          fallback={
+            <>
+              <h2>Inscription</h2>
+              <p>Chargement du formulaire…</p>
+            </>
+          }
+        >
+          <FormulaireOuClos />
+        </Suspense>
       </div>
     </section>
+  );
+}
+
+// Affiche le formulaire, ou un message si les inscriptions sont closes.
+async function FormulaireOuClos() {
+  const { statut, placesRestantes } = await lireEtatInscriptions();
+
+  if (statut !== "ouvert") {
+    return (
+      <>
+        <h2>Inscriptions closes</h2>
+        <p>
+          {statut === "complet"
+            ? `Les ${concours.placesMax} places sont prises. Il n'y a pas de liste d'attente.`
+            : `La date limite, le ${concours.cloture}, est passée.`}
+        </p>
+        <p className="text-base text-texte-doux">
+          Merci à toutes et à tous ! Les résultats seront annoncés à la boutique
+          le {concours.date.toLowerCase()} à 17 h.
+        </p>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <h2>Inscription</h2>
+      <p className="text-base text-texte-doux">
+        Gratuit · une galette par personne · tous les champs sont obligatoires.
+      </p>
+      <PlacesRestantes places={placesRestantes} />
+      <FormulaireInscription />
+    </>
   );
 }
 

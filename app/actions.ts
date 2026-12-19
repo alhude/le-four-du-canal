@@ -1,7 +1,9 @@
 "use server"; // Ce code s'exécute sur le serveur, jamais dans le navigateur.
 
+import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { lireEtatInscriptions } from "@/lib/places";
 import { connexionBase } from "@/lib/supabase";
 import {
   lireFormulaire,
@@ -30,17 +32,32 @@ export async function inscrire(
     messageGeneral,
   });
 
-  // 1. Contrôler chaque champ.
+  // Recharge la page, qui affiche alors « Inscriptions closes ».
+  const refuserCarClos = () => {
+    refresh();
+    return refuser({}, "Les inscriptions sont closes.");
+  };
+
+  // 1. Vérifier que les inscriptions sont encore ouvertes.
+  if ((await lireEtatInscriptions()).statut !== "ouvert") {
+    return refuserCarClos();
+  }
+
+  // 2. Contrôler chaque champ.
   const erreurs = verifier(valeurs);
   if (Object.keys(erreurs).length > 0) {
     return refuser(erreurs);
   }
 
-  // 2. Enregistrer l'inscription dans Supabase.
+  // 3. Enregistrer l'inscription dans Supabase.
   const codeErreur = await enregistrer(valeurs);
   if (codeErreur === "23505") {
     // 23505 : code de la base quand l'e-mail existe déjà.
     return refuser({ email: "Cette adresse est déjà inscrite." });
+  }
+  if (codeErreur === CODE_COMPLET) {
+    // La dernière place vient d'être prise par quelqu'un d'autre.
+    return refuserCarClos();
   }
   if (codeErreur) {
     return refuser(
@@ -49,7 +66,7 @@ export async function inscrire(
     );
   }
 
-  // 3. Garder le prénom et la galette 10 minutes pour la page de confirmation.
+  // 4. Garder le prénom et la galette 10 minutes pour la page de confirmation.
   // Un cookie évite d'afficher le prénom dans l'adresse de la page.
   (await cookies()).set(
     "inscription",
@@ -65,6 +82,8 @@ export async function inscrire(
   redirect("/merci");
 }
 
+const CODE_COMPLET = "complet";
+
 // Renvoie null si tout va bien, sinon un code d'erreur.
 async function enregistrer(valeurs: Valeurs): Promise<string | null> {
   try {
@@ -78,8 +97,15 @@ async function enregistrer(valeurs: Valeurs): Promise<string | null> {
         nom_galette: valeurs.nomGalette,
         garniture: valeurs.garniture,
         accepte_reglement: valeurs.reglement,
+        est_mineur: valeurs.mineur,
+        // Rien n'est gardé sur le parent si la personne est majeure.
+        parent_nom: valeurs.mineur ? valeurs.parentNom : null,
+        parent_email: valeurs.mineur ? valeurs.parentEmail.toLowerCase() : null,
+        autorisation_parentale: valeurs.mineur && valeurs.autorisation,
       });
     if (!error) return null;
+    // Message envoyé par la base (voir supabase/limite-places.sql).
+    if (error.message === "CONCOURS_COMPLET") return CODE_COMPLET;
     if (error.code !== "23505") {
       console.error("Inscription non enregistrée :", error.code, error.message);
     }
