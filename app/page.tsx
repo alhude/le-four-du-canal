@@ -371,7 +371,8 @@ function PiedDePage() {
       <div className="conteneur texte-petit flex flex-col gap-2 py-8 text-texte-doux">
         <p className="font-semibold text-texte">{boutique.nom}</p>
         <p>Projet de formation : boutique et coordonnées fictives.</p>
-        <p>Photos : Hellio42 (Pixabay) et Minza Polat (Unsplash).</p>
+        <p>Images : Hellio42 (Pixabay, image générée par IA) et Minza Polat
+          (Unsplash).</p>
       </div>
     </footer>
   );

@@ -30,7 +30,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fr"
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Bandeau d'honnêteté, affiché en haut de toutes les pages. */}
+        <p className="texte-petit bg-pate px-5 py-2 text-center">
+          <span aria-hidden="true" className="text-dore">
+            ★
+          </span>{" "}
+          <strong>Projet d&apos;école :</strong> ce concours est fictif.
+        </p>
+        {children}
+      </body>
     </html>
   );
 }

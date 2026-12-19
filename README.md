@@ -30,7 +30,7 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Pages** `/merci` (confirmation) et `/reglement` (texte simple, sans validation juridique).
 - **Mineurs** : la case « J'ai moins de 18 ans » rend obligatoires le nom et l'e-mail d'un parent, ainsi que son autorisation.
 - **Places et clôture** : le nombre de places restantes est lu dans Supabase à chaque visite. Le formulaire est remplacé par « Inscriptions closes » à 30 inscrits ou à la fin du dimanche 3 janvier 2027 (heure de Paris). La date se règle dans `lib/concours.ts`.
-- **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher.
+- **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher, et un bandeau en haut de chaque page indique que le concours est fictif.
 - **Pas encore fait** : outil de l'organisatrice (séances 7 à 9), e-mails (séances 10 et 11).
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
@@ -53,7 +53,7 @@ Après un changement de réglage dans Vercel, il faut relancer un déploiement p
 
 Photos rangées dans `public/images/` :
 
-- `galette.jpg` : Hellio42, sur [Pixabay](https://pixabay.com) (licence Pixabay)
+- `galette.jpg` : Hellio42, sur [Pixabay](https://pixabay.com) (licence Pixabay), **image générée par IA**
 - `boulangerie.jpg` : Minza Polat, sur [Unsplash](https://unsplash.com) (licence Unsplash)
 
 ## Stack

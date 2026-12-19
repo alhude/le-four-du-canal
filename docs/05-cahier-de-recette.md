@@ -34,7 +34,7 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 
 | ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
 |----|----|------|--------|------------------|--------|--------|------|
-| R01 | US1 | Infos clés visibles | Ouvrir la page sur mobile | La date, le lieu et le bouton « Je m'inscris » sont visibles sans faire défiler | Conforme. Rejoué à la séance 5 avec le compteur de places | ✅ | 19/12/2026 |
+| R01 | US1 | Infos clés visibles | Ouvrir la page sur mobile | La date, le lieu et le bouton « Je m'inscris » sont visibles sans faire défiler | Conforme. Rejoué à la séance 5 avec le compteur de places, puis à la séance 6 avec le bandeau « Projet d'école » | ✅ | 19/12/2026 |
 | R02 | US1 | Bouton d'inscription | Cliquer sur « Je m'inscris » | La page descend jusqu'au formulaire | Rejoué à la séance 4 : la page descend jusqu'au vrai formulaire | ✅ | 19/12/2026 |
 | R03 | US2 | Contenu complet | Parcourir la page | Le déroulé, les 4 critères, les 3 jurés, les 3 prix et la FAQ sont présents | Conforme | ✅ | 19/12/2026 |
 | R04 | US1 | Affichage mobile | Afficher la page à 375 px de large | Pas de défilement horizontal, textes lisibles, boutons faciles à toucher | Conforme | ✅ | 19/12/2026 |

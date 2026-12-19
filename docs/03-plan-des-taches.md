@@ -41,7 +41,7 @@ Chaque séance suit le même rituel :
   - ✅ Les 4 cas sont testés et notés dans le cahier de recette.
 
 - [x] **Séance 6 — Mise en ligne et README**
-  - Temps prévu : 2 h · Temps réel : …
+  - Temps prévu : 2 h · Temps réel : 35 min
   - Déployer sur Vercel et rédiger la première version du README.
   - ✅ L'URL publique fonctionne sur téléphone. **Le palier 1 est livrable.**
 
