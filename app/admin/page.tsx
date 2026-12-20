@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { seDeconnecter } from "@/app/admin/actions";
-import { Couronne } from "@/app/couronne";
-import { boutique, concours } from "@/lib/concours";
+import { EnTeteAdmin } from "@/app/admin/en-tete";
+import { concours } from "@/lib/concours";
+import { lireNotes } from "@/lib/lecture-notes";
+import { compterNotes, NOTES_PAR_GALETTE } from "@/lib/notes";
 import { lireParticipants, type Participant } from "@/lib/participants";
 import { garnitures } from "@/lib/validation";
 import { ActionsParticipant } from "./actions-participant";
@@ -12,20 +13,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Nombre de notes saisies par participant. Null si la lecture a échoué.
+type Compteurs = Map<string, number> | null;
+
 export default function PageParticipants() {
   return (
     <>
-      <header className="conteneur flex flex-wrap items-center justify-between gap-3 py-3">
-        <p className="inline-flex items-center gap-2 font-titre text-xl font-semibold">
-          <Couronne />
-          {boutique.nom}
-        </p>
-        <form action={seDeconnecter}>
-          <button type="submit" className="btn-secondaire text-base">
-            Se déconnecter
-          </button>
-        </form>
-      </header>
+      <EnTeteAdmin />
       <main className="conteneur flex flex-col gap-6 pt-4 pb-12">
         <h1>Participants</h1>
         {/* Suspense : texte d'attente pendant la lecture de la liste. */}
@@ -38,7 +32,10 @@ export default function PageParticipants() {
 }
 
 async function Liste() {
-  const participants = await lireParticipants();
+  const [participants, notes] = await Promise.all([
+    lireParticipants(),
+    lireNotes(),
+  ]);
 
   if (!participants) {
     return (
@@ -49,6 +46,17 @@ async function Liste() {
     );
   }
 
+  const compteurs: Compteurs =
+    notes &&
+    new Map(
+      participants.map((p) => [
+        p.id,
+        compterNotes(notes.filter((n) => n.participant_id === p.id)),
+      ]),
+    );
+  const notees = compteurs
+    ? [...compteurs.values()].filter((n) => n === NOTES_PAR_GALETTE).length
+    : 0;
   const deposees = participants.filter((p) => p.galette_deposee).length;
   return (
     <>
@@ -58,13 +66,24 @@ async function Liste() {
         </strong>{" "}
         {participants.length > 1 ? "inscrits" : "inscrit"} · {deposees}{" "}
         {deposees > 1 ? "galettes déposées" : "galette déposée"}
+        {compteurs && (
+          <>
+            {" "}
+            · {notees} {notees > 1 ? "galettes notées" : "galette notée"}
+          </>
+        )}
       </p>
+      {!compteurs && (
+        <p role="alert" className="carte text-erreur">
+          Les notes du jury sont momentanément indisponibles.
+        </p>
+      )}
       {participants.length === 0 ? (
         <p className="carte">Aucun inscrit pour le moment.</p>
       ) : (
         <>
-          <Cartes participants={participants} />
-          <Tableau participants={participants} />
+          <Cartes participants={participants} compteurs={compteurs} />
+          <Tableau participants={participants} compteurs={compteurs} />
         </>
       )}
     </>
@@ -72,7 +91,13 @@ async function Liste() {
 }
 
 // Téléphone et tablette : une carte par participant.
-function Cartes({ participants }: { participants: Participant[] }) {
+function Cartes({
+  participants,
+  compteurs,
+}: {
+  participants: Participant[];
+  compteurs: Compteurs;
+}) {
   return (
     <ul className="grid gap-4 text-base md:grid-cols-2 lg:hidden">
       {participants.map((p) => (
@@ -81,7 +106,7 @@ function Cartes({ participants }: { participants: Participant[] }) {
             <h2 className="text-xl break-words">
               {p.prenom} {p.nom}
             </h2>
-            <Badges participant={p} />
+            <Badges participant={p} notes={compteurs?.get(p.id)} />
           </div>
           <div className="break-words">
             <p>
@@ -97,6 +122,7 @@ function Cartes({ participants }: { participants: Participant[] }) {
             id={p.id}
             nom={`${p.prenom} ${p.nom}`}
             deposee={p.galette_deposee}
+            aDesNotes={(compteurs?.get(p.id) ?? 0) > 0}
           />
         </li>
       ))}
@@ -105,7 +131,13 @@ function Cartes({ participants }: { participants: Participant[] }) {
 }
 
 // Ordinateur : un tableau.
-function Tableau({ participants }: { participants: Participant[] }) {
+function Tableau({
+  participants,
+  compteurs,
+}: {
+  participants: Participant[];
+  compteurs: Compteurs;
+}) {
   const titre = "px-4 py-3 text-left";
   const cellule = "px-4 py-4 align-top [overflow-wrap:anywhere]";
   return (
@@ -129,7 +161,7 @@ function Tableau({ participants }: { participants: Participant[] }) {
                   <strong>
                     {p.prenom} {p.nom}
                   </strong>
-                  <Badges participant={p} />
+                  <Badges participant={p} notes={compteurs?.get(p.id)} />
                 </div>
               </td>
               <td className={cellule}>{p.nom_galette}</td>
@@ -143,6 +175,7 @@ function Tableau({ participants }: { participants: Participant[] }) {
                   id={p.id}
                   nom={`${p.prenom} ${p.nom}`}
                   deposee={p.galette_deposee}
+                  aDesNotes={(compteurs?.get(p.id) ?? 0) > 0}
                 />
               </td>
             </tr>
@@ -153,12 +186,24 @@ function Tableau({ participants }: { participants: Participant[] }) {
   );
 }
 
-function Badges({ participant }: { participant: Participant }) {
-  if (!participant.est_mineur && !participant.galette_deposee) return null;
+function Badges({
+  participant,
+  notes,
+}: {
+  participant: Participant;
+  notes?: number;
+}) {
   return (
     <div className="flex flex-wrap gap-2">
       {participant.est_mineur && <span className="badge">Mineur</span>}
       {participant.galette_deposee && <span className="badge">Déposée</span>}
+      {notes !== undefined && (
+        <span className="badge">
+          {notes === NOTES_PAR_GALETTE
+            ? "Notée"
+            : `${notes} / ${NOTES_PAR_GALETTE} notes`}
+        </span>
+      )}
     </div>
   );
 }

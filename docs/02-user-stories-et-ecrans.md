@@ -62,6 +62,7 @@ En tant qu'organisatrice, je veux saisir les notes des 3 jurés pour chaque gale
 - [ ] Pour chaque participant : une grille de 3 jurés sur 4 critères, notés de 0 à 10.
 - [ ] Une note en dehors de 0 à 10 est refusée avec un message.
 - [ ] Je vois quelles galettes sont complètement notées.
+- [ ] Seule une galette déposée peut être notée, et un dépôt ne peut plus être annulé tant que des notes sont saisies.
 
 **US10 — Voir le classement**
 En tant qu'organisatrice, je veux un classement calculé automatiquement, afin d'annoncer les résultats sans erreur.

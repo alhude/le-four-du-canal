@@ -11,7 +11,7 @@ Le concours est fictif, mais les inscriptions sont réellement enregistrées : u
 
 Prérequis : Node.js, npm et un compte Supabase gratuit.
 
-1. Créer un projet sur [Supabase](https://supabase.com), puis exécuter dans son éditeur SQL le contenu de `supabase/participants.sql`, puis celui de `supabase/limite-places.sql`.
+1. Créer un projet sur [Supabase](https://supabase.com), puis exécuter dans son éditeur SQL le contenu de `supabase/participants.sql`, puis celui de `supabase/limite-places.sql` et enfin celui de `supabase/notes.sql`.
 2. Dans Supabase, créer le compte de l'organisatrice (**Authentication > Users > Add user**, avec **Auto Confirm User**), puis désactiver **Allow new users to sign up** dans les réglages de connexion.
 3. Copier `.env.example` sous le nom `.env.local` et y remplir les quatre réglages : adresse du projet, clé secrète, clé publique et e-mail de l'organisatrice. Ce fichier ne doit jamais aller sur GitHub.
 4. Installer et lancer :
@@ -32,8 +32,9 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Mineurs** : la case « J'ai moins de 18 ans » rend obligatoires le nom et l'e-mail d'un parent, ainsi que son autorisation.
 - **Places et clôture** : le nombre de places restantes est lu dans Supabase à chaque visite. Le formulaire est remplacé par « Inscriptions closes » à 30 inscrits ou à la fin du dimanche 3 janvier 2027 (heure de Paris). La date se règle dans `lib/concours.ts`.
 - **Outil de l'organisatrice** (`/admin`) : accès par e-mail et mot de passe, pour un seul compte. Il affiche la liste des participants et le compteur « X / 30 », et permet de marquer une galette comme déposée ou de supprimer une inscription après confirmation.
+- **Notes du jury** (`/admin/notes/…`, depuis la liste) : 3 jurés × 4 critères, notes entières de 0 à 10. Seule une galette déposée peut être notée, et son dépôt ne peut plus être annulé tant que des notes sont saisies. La saisie peut se faire en plusieurs fois, et la liste indique les galettes complètement notées.
 - **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher, et un bandeau en haut de chaque page indique que le concours est fictif.
-- **Pas encore fait** : notes du jury (séance 8), classement (séance 9), e-mails (séances 10 et 11).
+- **Pas encore fait** : classement (séance 9), e-mails (séances 10 et 11).
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
 ## Limites connues

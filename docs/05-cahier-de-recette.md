@@ -67,8 +67,13 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R23 | US8 | Badge mineur | Repérer Lucas dans la liste | Le badge « Mineur » est affiché | Conforme | ✅ | 19/12/2026 |
 | R24 | US8 | Galette déposée | Marquer une galette comme déposée | Le statut passe à « Déposée » et reste après rechargement | Conforme | ✅ | 19/12/2026 |
 | R25 | US8 | Suppression | Supprimer un participant de test | Une confirmation est demandée, puis la ligne disparaît et une place se libère | Conforme | ✅ | 19/12/2026 |
-| R26 | US9 | Saisie des notes | Saisir les notes des 3 jurés pour une galette, enregistrer | Les notes sont enregistrées et la galette apparaît comme « Notée » | | ⏸️ | |
-| R27 | US9 | Note hors limites | Saisir `12` ou `-1` | Message « Note entre 0 et 10 », rien n'est enregistré | | ⏸️ | |
+| R26 | US9 | Saisie des notes | Saisir les notes des 3 jurés pour une galette, enregistrer | Les notes sont enregistrées et la galette apparaît comme « Notée » | Conforme | ✅ | 20/12/2026 |
+| R27 | US9 | Note hors limites | Saisir `12` ou `-1` | Message « Note entre 0 et 10 », rien n'est enregistré | Conforme | ✅ | 20/12/2026 |
+| R27b | US9 | Saisie partielle | Saisir les 4 notes d'un seul juré, enregistrer, puis recharger la page | Les 4 notes sont conservées, la liste affiche « 4 / 12 notes » | Conforme | ✅ | 20/12/2026 |
+| R27c | US9 | Affichage mobile | Afficher la page de notes à 375 px de large | Les 3 jurés sont l'un sous l'autre, pas de défilement horizontal | Conforme | ✅ | 20/12/2026 |
+| R27d | US7 | Notes protégées | Se déconnecter, puis ouvrir l'adresse d'une page de notes | Redirection vers la page de connexion | Conforme | ✅ | 20/12/2026 |
+| R27e | US9 | Notes après le dépôt | Regarder une galette non déposée dans la liste, puis la marquer comme déposée | Avant : pas de bouton « Saisir les notes ». Après : le bouton apparaît | Conforme | ✅ | 20/12/2026 |
+| R27f | US9 | Dépôt verrouillé | Saisir une note, puis revenir à la liste. Vider ensuite toutes les notes et enregistrer | Avec une note : « Annuler le dépôt » est remplacé par une explication. Sans note : le bouton revient | Conforme | ✅ | 20/12/2026 |
 | R28 | US10 | **Calcul du total** | Saisir le jeu de notes A (ci-dessous) | Total affiché = **33,7** | | ⏸️ | |
 | R29 | US10 | **Égalité départagée** | Saisir les jeux B et C (ci-dessous) | B et C ont tous deux 31,3 : **B passe devant** (goût 8,7 contre 8,0) | | ⏸️ | |
 | R30 | US10 | Notes incomplètes | Laisser un juré sans notes pour une galette | La galette apparaît « Non classée » | | ⏸️ | |

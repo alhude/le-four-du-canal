@@ -4,6 +4,8 @@ import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { compteConfigure, estOrganisatrice } from "@/lib/compte";
+import { lireNotes } from "@/lib/lecture-notes";
+import { compterNotes, verifierNotes, type SaisieNotes } from "@/lib/notes";
 import { exigerOrganisatrice, ouvrirComptes } from "@/lib/session";
 import { connexionBase } from "@/lib/supabase";
 
@@ -95,6 +97,15 @@ export async function changerDepot(
   if (!idValide(id) || typeof deposee !== "boolean") {
     return { erreur: INTROUVABLE };
   }
+  // Une galette déjà notée a forcément été déposée.
+  if (!deposee) {
+    const notes = await lireNotes(id);
+    if (!notes) return { erreur: ECHEC };
+    if (compterNotes(notes) > 0) {
+      refresh();
+      return { erreur: "Dépôt non annulable : des notes sont saisies." };
+    }
+  }
   const { data, error } = await connexionBase()
     .from("participants")
     .update({ galette_deposee: deposee })
@@ -130,4 +141,72 @@ function conclure(
   if (!lignes?.length) return { erreur: INTROUVABLE };
   refresh(); // Réaffiche la liste à jour.
   return {};
+}
+
+/* ---------- Notes du jury (US9) ---------- */
+
+export type EtatNotes = {
+  essai: number; // Change à chaque envoi, pour réafficher la saisie.
+  saisie: SaisieNotes;
+  erreurs: SaisieNotes;
+  messageErreur?: string;
+  enregistrees?: number; // Nombre de notes, seulement après une réussite.
+};
+
+export async function enregistrerNotes(
+  participantId: string,
+  etat: EtatNotes,
+  donnees: FormData,
+): Promise<EtatNotes> {
+  await exigerOrganisatrice();
+  const { saisie, erreurs, lignes } = verifierNotes(participantId, donnees);
+  const suite = { essai: etat.essai + 1, saisie, erreurs };
+
+  if (!idValide(participantId)) return { ...suite, messageErreur: INTROUVABLE };
+  if (Object.keys(erreurs).length > 0) {
+    return {
+      ...suite,
+      messageErreur:
+        "Rien n'a été enregistré. Veuillez corriger les notes signalées en rouge.",
+    };
+  }
+
+  // Le jury ne note que les galettes déposées.
+  const { data: participant, error: erreurLecture } = await connexionBase()
+    .from("participants")
+    .select("galette_deposee")
+    .eq("id", participantId)
+    .maybeSingle();
+  if (erreurLecture) {
+    console.error(
+      "Dépôt non vérifié :",
+      erreurLecture.code,
+      erreurLecture.message,
+    );
+    return { ...suite, messageErreur: ECHEC };
+  }
+  if (!participant) return { ...suite, messageErreur: INTROUVABLE };
+  if (!participant.galette_deposee) {
+    return {
+      ...suite,
+      messageErreur:
+        "Rien n'a été enregistré : cette galette n'est pas marquée comme déposée.",
+    };
+  }
+
+  // Les 3 lignes partent ensemble : tout est enregistré, ou rien.
+  // « upsert » : crée la ligne du juré, ou la remplace si elle existe déjà.
+  const { error } = await connexionBase()
+    .from("notes")
+    .upsert(lignes, { onConflict: "participant_id,jure" });
+  if (error) {
+    console.error("Notes non enregistrées :", error.code, error.message);
+    // 23503 : code de la base quand le participant n'existe plus.
+    return {
+      ...suite,
+      messageErreur: error.code === "23503" ? INTROUVABLE : ECHEC,
+    };
+  }
+  refresh(); // La liste affichera le nouveau nombre de notes.
+  return { ...suite, enregistrees: compterNotes(lignes) };
 }

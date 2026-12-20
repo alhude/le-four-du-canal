@@ -1,5 +1,6 @@
 "use client"; // Ce composant réagit dans le navigateur (fenêtre de confirmation).
 
+import Link from "next/link";
 import { useActionState, useId, useRef } from "react";
 import {
   changerDepot,
@@ -11,10 +12,12 @@ export function ActionsParticipant({
   id,
   nom,
   deposee,
+  aDesNotes,
 }: {
   id: string;
   nom: string;
   deposee: boolean;
+  aDesNotes: boolean;
 }) {
   const fenetre = useRef<HTMLDialogElement>(null);
   const titre = useId();
@@ -29,20 +32,39 @@ export function ActionsParticipant({
 
   return (
     <div className="flex flex-col gap-2">
-      <form action={envoyerDepot} className="flex flex-col">
-        <button
-          type="submit"
-          disabled={depotEnCours}
-          aria-label={`${deposee ? "Annuler le dépôt" : "Marquer comme déposée"} : ${nom}`}
+      {deposee ? (
+        <Link
+          href={`/admin/notes/${id}`}
+          aria-label={`Saisir les notes : ${nom}`}
           className="btn-secondaire"
         >
-          {depotEnCours
-            ? "Enregistrement…"
-            : deposee
-              ? "Annuler le dépôt"
-              : "Marquer comme déposée"}
-        </button>
-      </form>
+          Saisir les notes
+        </Link>
+      ) : (
+        <p className="texte-petit text-texte-doux">
+          Notes : possibles après le dépôt de la galette.
+        </p>
+      )}
+      {deposee && aDesNotes ? (
+        <p className="texte-petit text-texte-doux">
+          Dépôt non annulable : des notes sont saisies.
+        </p>
+      ) : (
+        <form action={envoyerDepot} className="flex flex-col">
+          <button
+            type="submit"
+            disabled={depotEnCours}
+            aria-label={`${deposee ? "Annuler le dépôt" : "Marquer comme déposée"} : ${nom}`}
+            className="btn-secondaire"
+          >
+            {depotEnCours
+              ? "Enregistrement…"
+              : deposee
+                ? "Annuler le dépôt"
+                : "Marquer comme déposée"}
+          </button>
+        </form>
+      )}
       {depot.erreur && (
         <p role="alert" className="message-erreur">
           {depot.erreur}
@@ -67,8 +89,8 @@ export function ActionsParticipant({
             Supprimer {nom} ?
           </h2>
           <p>
-            Cette inscription sera effacée définitivement et sa place sera
-            libérée.
+            Cette inscription et ses notes seront effacées définitivement, et sa
+            place sera libérée.
           </p>
           {suppression.erreur && (
             <p role="alert" className="message-erreur">

@@ -50,8 +50,9 @@ Chaque séance suit le même rituel :
 - [x] **Séance 7 — Connexion et liste des participants (US7, US8)**
   - Temps prévu : 2 h · Temps réel : 40 min (dont 15 min de réglage Vercel)
   - ✅ L'outil est réservé à l'organisatrice, et les tests R19 à R25 sont conformes.
-- [ ] **Séance 8 — Saisie des notes (US9)**
-  - Temps prévu : 2 h · Temps réel : …
+- [x] **Séance 8 — Saisie des notes (US9)**
+  - Temps prévu : 2 h · Temps réel : 15 min
+  - ✅ Les notes sont enregistrées, seulement pour les galettes déposées, et les tests R26 à R27f sont conformes.
 - [ ] **Séance 9 — Classement (US10)**
   - Temps prévu : 2 h · Temps réel : …
   - Tester avec un jeu de notes qui contient une égalité.
