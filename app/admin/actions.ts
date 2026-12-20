@@ -2,10 +2,15 @@
 
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { compteConfigure, estOrganisatrice } from "@/lib/compte";
 import { lireNotes } from "@/lib/lecture-notes";
-import { compterNotes, verifierNotes, type SaisieNotes } from "@/lib/notes";
+import {
+  compterNotes,
+  NOTES_PAR_GALETTE,
+  verifierNotes,
+  type SaisieNotes,
+} from "@/lib/notes";
 import { exigerOrganisatrice, ouvrirComptes } from "@/lib/session";
 import { connexionBase } from "@/lib/supabase";
 
@@ -208,5 +213,10 @@ export async function enregistrerNotes(
     };
   }
   refresh(); // La liste affichera le nouveau nombre de notes.
-  return { ...suite, enregistrees: compterNotes(lignes) };
+  const enregistrees = compterNotes(lignes);
+  // Les 12 notes sont là : retour à la liste, qui confirme l'enregistrement.
+  if (enregistrees === NOTES_PAR_GALETTE) {
+    redirect(`/admin?notee=${participantId}`, RedirectType.replace);
+  }
+  return { ...suite, enregistrees };
 }

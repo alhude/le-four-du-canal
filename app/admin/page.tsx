@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
-import { EnTeteAdmin } from "@/app/admin/en-tete";
+import { EnTeteAdmin, PiedAdmin } from "@/app/admin/en-tete";
 import { concours } from "@/lib/concours";
 import { lireNotes } from "@/lib/lecture-notes";
 import { compterNotes, NOTES_PAR_GALETTE } from "@/lib/notes";
@@ -16,22 +17,26 @@ export const metadata: Metadata = {
 // Nombre de notes saisies par participant. Null si la lecture a échoué.
 type Compteurs = Map<string, number> | null;
 
-export default function PageParticipants() {
+export default function PageParticipants({ searchParams }: PageProps<"/admin">) {
   return (
     <>
-      <EnTeteAdmin />
+      <EnTeteAdmin actuelle="/admin" />
       <main className="conteneur flex flex-col gap-6 pt-4 pb-12">
         <h1>Participants</h1>
         {/* Suspense : texte d'attente pendant la lecture de la liste. */}
         <Suspense fallback={<p>Chargement de la liste…</p>}>
-          <Liste />
+          {/* « notee » : la galette dont on vient de finir les notes. */}
+          {searchParams.then(({ notee }) => (
+            <Liste notee={notee} />
+          ))}
         </Suspense>
       </main>
+      <PiedAdmin />
     </>
   );
 }
 
-async function Liste() {
+async function Liste({ notee }: { notee?: string | string[] }) {
   const [participants, notes] = await Promise.all([
     lireParticipants(),
     lireNotes(),
@@ -78,6 +83,13 @@ async function Liste() {
           Les notes du jury sont momentanément indisponibles.
         </p>
       )}
+      {compteurs && (
+        <Confirmation
+          participants={participants}
+          compteurs={compteurs}
+          notee={notee}
+        />
+      )}
       {participants.length === 0 ? (
         <p className="carte">Aucun inscrit pour le moment.</p>
       ) : (
@@ -87,6 +99,52 @@ async function Liste() {
         </>
       )}
     </>
+  );
+}
+
+// Après la dernière note d'une galette : confirme l'enregistrement et propose
+// la prochaine galette déposée qui attend encore des notes.
+function Confirmation({
+  participants,
+  compteurs,
+  notee,
+}: {
+  participants: Participant[];
+  compteurs: Map<string, number>;
+  notee?: string | string[];
+}) {
+  const position = participants.findIndex((p) => p.id === notee);
+  const galette = participants[position];
+  // Rien n'est annoncé si les 12 notes ne sont pas vraiment dans la base.
+  if (!galette || compteurs.get(galette.id) !== NOTES_PAR_GALETTE) return null;
+
+  const suivante = [
+    ...participants.slice(position + 1),
+    ...participants.slice(0, position),
+  ].find(
+    (p) =>
+      p.galette_deposee && (compteurs.get(p.id) ?? 0) < NOTES_PAR_GALETTE,
+  );
+  return (
+    <div className="carte flex flex-col items-start gap-4 text-base [overflow-wrap:anywhere]">
+      <p role="status" className="font-semibold text-succes">
+        Notes enregistrées : la galette de {galette.prenom} {galette.nom} est
+        complètement notée.
+      </p>
+      {suivante ? (
+        <Link
+          href={`/admin/notes/${suivante.id}`}
+          className="btn-principal py-2"
+        >
+          Noter la suivante : {suivante.prenom} {suivante.nom}
+        </Link>
+      ) : (
+        <p>
+          Toutes les galettes déposées sont notées.{" "}
+          <Link href="/admin/classement">Voir le classement</Link>
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -199,9 +257,8 @@ function Badges({
       {participant.galette_deposee && <span className="badge">Déposée</span>}
       {notes !== undefined && (
         <span className="badge">
-          {notes === NOTES_PAR_GALETTE
-            ? "Notée"
-            : `${notes} / ${NOTES_PAR_GALETTE} notes`}
+          {notes === NOTES_PAR_GALETTE && "Notée : "}
+          {notes} / {NOTES_PAR_GALETTE} notes
         </span>
       )}
     </div>

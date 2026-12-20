@@ -1,5 +1,6 @@
 "use client"; // Ce composant réagit dans le navigateur (messages, bouton en attente).
 
+import { useRouter } from "next/navigation";
 import { useActionState, useId, useState } from "react";
 import { enregistrerNotes, type EtatNotes } from "@/app/admin/actions";
 import { lienErreur, MessageErreur } from "@/app/champ";
@@ -11,13 +12,16 @@ import {
   type SaisieNotes,
 } from "@/lib/notes";
 
-export function FormulaireNotes({
-  participantId,
-  notes,
-}: {
-  participantId: string;
-  notes: SaisieNotes;
-}) {
+type Proprietes = { participantId: string; notes: SaisieNotes };
+
+// Next.js garde en mémoire les pages quittées. Cette clé change à chaque
+// nouvelle ouverture : la grille repart toujours des notes de la base.
+export function FormulaireNotes(proprietes: Proprietes) {
+  const { bfcacheId } = useRouter();
+  return <Grille key={bfcacheId} {...proprietes} />;
+}
+
+function Grille({ participantId, notes }: Proprietes) {
   const [etat, envoyer, enCours] = useActionState<EtatNotes, FormData>(
     enregistrerNotes.bind(null, participantId),
     { essai: 0, saisie: notes, erreurs: {} },
@@ -97,9 +101,7 @@ export function FormulaireNotes({
             "Modifications non enregistrées."
           ) : etat.enregistrees !== undefined ? (
             <span className="text-succes">
-              {etat.enregistrees === NOTES_PAR_GALETTE
-                ? "Notes enregistrées : la galette est complètement notée."
-                : `Notes enregistrées : ${etat.enregistrees} / ${NOTES_PAR_GALETTE}.`}
+              Notes enregistrées : {etat.enregistrees} / {NOTES_PAR_GALETTE}.
             </span>
           ) : null}
         </p>

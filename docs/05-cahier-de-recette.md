@@ -74,9 +74,16 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R27d | US7 | Notes protégées | Se déconnecter, puis ouvrir l'adresse d'une page de notes | Redirection vers la page de connexion | Conforme | ✅ | 20/12/2026 |
 | R27e | US9 | Notes après le dépôt | Regarder une galette non déposée dans la liste, puis la marquer comme déposée | Avant : pas de bouton « Saisir les notes ». Après : le bouton apparaît | Conforme | ✅ | 20/12/2026 |
 | R27f | US9 | Dépôt verrouillé | Saisir une note, puis revenir à la liste. Vider ensuite toutes les notes et enregistrer | Avec une note : « Annuler le dépôt » est remplacé par une explication. Sans note : le bouton revient | Conforme | ✅ | 20/12/2026 |
-| R28 | US10 | **Calcul du total** | Saisir le jeu de notes A (ci-dessous) | Total affiché = **33,7** | | ⏸️ | |
-| R29 | US10 | **Égalité départagée** | Saisir les jeux B et C (ci-dessous) | B et C ont tous deux 31,3 : **B passe devant** (goût 8,7 contre 8,0) | | ⏸️ | |
-| R30 | US10 | Notes incomplètes | Laisser un juré sans notes pour une galette | La galette apparaît « Non classée » | | ⏸️ | |
+| R28 | US10 | **Calcul du total** | Saisir le jeu de notes A (ci-dessous) | Total affiché = **33,7** | Conforme | ✅ | 20/12/2026 |
+| R29 | US10 | **Égalité départagée** | Saisir les jeux B et C (ci-dessous) | B et C ont tous deux 31,3 : **B passe devant** (goût 8,7 contre 8,0) | Conforme | ✅ | 20/12/2026 |
+| R30 | US10 | Notes incomplètes | Laisser un juré sans notes pour une galette | La galette apparaît « Non classée » | Conforme | ✅ | 20/12/2026 |
+| R30b | US10 | Podium et prix | Regarder le podium avec les jeux A, B et C | A, B et C sont 1er, 2e et 3e, chacun avec son prix | Conforme | ✅ | 20/12/2026 |
+| R30c | US10 | Affichage mobile | Afficher le classement à 375 px de large | Une carte par galette, pas de défilement horizontal, menu lisible | Conforme | ✅ | 20/12/2026 |
+| R30d | US7 | Classement protégé | Se déconnecter, puis ouvrir `/admin/classement` | Redirection vers la page de connexion | Conforme | ✅ | 20/12/2026 |
+| R30e | US10 | Égalité parfaite (test technique, fait par Claude Code) | Calculer le classement avec deux galettes aux notes identiques | Même rang pour les deux, la suivante saute un rang (1, 1, 3) | 1, 1, 3 avec les notes du jeu A en double et celles du jeu B | ✅ | 20/12/2026 |
+| R30f | US9 | Nombre de notes visible | Regarder une galette complètement notée dans la liste, puis ouvrir ses notes | La liste affiche « Notée : 12 / 12 notes », la page de notes « 12 / 12 notes enregistrées » | | ⏸️ | |
+| R30g | US9 | Retour automatique | Compléter les 12 notes d'une galette et enregistrer. Rouvrir ensuite cette galette | Retour à la liste avec un message de confirmation et, s'il en reste une, un bouton vers la galette suivante. À la réouverture, les notes sont les bonnes | | ⏸️ | |
+| R30h | US7 | Déconnexion sur mobile | Afficher les 3 pages de l'outil à 375 px, aller tout en bas et cliquer sur « Se déconnecter » | Le bouton est en bas de page et plus en haut, il ramène à la page de connexion. Sur ordinateur, il reste en haut | | ⏸️ | |
 
 **Jeux de notes pour R28 et R29** (goût / feuilletage / visuel / originalité) :
 

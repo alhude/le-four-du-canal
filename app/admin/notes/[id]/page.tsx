@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { EnTeteAdmin } from "@/app/admin/en-tete";
+import { EnTeteAdmin, PiedAdmin } from "@/app/admin/en-tete";
 import { lireNotes } from "@/lib/lecture-notes";
-import { versSaisie } from "@/lib/notes";
+import { compterNotes, NOTES_PAR_GALETTE, versSaisie } from "@/lib/notes";
 import { lireParticipants } from "@/lib/participants";
 import { FormulaireNotes } from "./formulaire-notes";
 
@@ -31,6 +31,7 @@ export default function PageNotes({ params }: PageProps<"/admin/notes/[id]">) {
           ))}
         </Suspense>
       </main>
+      <PiedAdmin />
     </>
   );
 }
@@ -66,12 +67,17 @@ async function Saisie({ id }: { id: string }) {
     );
   }
 
+  const nombre = compterNotes(notes);
   return (
     <>
       <div className="[overflow-wrap:anywhere]">
         <h2>{participant.nom_galette}</h2>
         <p>
           Galette de {participant.prenom} {participant.nom}
+        </p>
+        <p className="badge mt-2">
+          {nombre === NOTES_PAR_GALETTE && "Notée : "}
+          {nombre} / {NOTES_PAR_GALETTE} notes enregistrées
         </p>
       </div>
       <FormulaireNotes participantId={id} notes={versSaisie(notes)} />

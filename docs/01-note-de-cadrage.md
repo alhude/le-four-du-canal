@@ -49,6 +49,8 @@ Il n'y a pas de client réel. Les questions ci-dessous ont été posées et **le
 - **Désinscription** : elle n'est pas gérée en ligne. Le participant contacte la boutique par e-mail.
 - Le **règlement complet** sera un texte simple rédigé pour le prototype, sans validation juridique.
 
+**Question ouverte (à confirmer avec la cliente)** : que faire en cas d'**égalité parfaite**, c'est-à-dire même total et même moyenne en goût ? La règle du concours ne prévoit pas ce cas. *En attendant*, l'outil affiche les galettes ex æquo, au même rang, et indique que l'attribution des prix est à décider avec le jury.
+
 ## 6. Niveau choisi et livraison par paliers
 
 **Objectif : niveau 3**, livré par paliers. Chaque palier est terminé et vérifié avant de commencer le suivant :

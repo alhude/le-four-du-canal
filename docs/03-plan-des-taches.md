@@ -53,8 +53,8 @@ Chaque séance suit le même rituel :
 - [x] **Séance 8 — Saisie des notes (US9)**
   - Temps prévu : 2 h · Temps réel : 15 min
   - ✅ Les notes sont enregistrées, seulement pour les galettes déposées, et les tests R26 à R27f sont conformes.
-- [ ] **Séance 9 — Classement (US10)**
-  - Temps prévu : 2 h · Temps réel : …
+- [x] **Séance 9 — Classement (US10)**
+  - Temps prévu : 2 h · Temps réel : 30 min
   - Tester avec un jeu de notes qui contient une égalité.
   - ✅ **Le palier 2 est livrable.**
 
@@ -65,6 +65,16 @@ Chaque séance suit le même rituel :
 - [ ] **Séance 11 — Rappel et résultats avec les boutons (US12, US13)**
   - Temps prévu : 2 h · Temps réel : …
   - ✅ **Le palier 3 est livrable.**
+
+## Bonus (si le temps le permet)
+
+Ces séances peuvent passer avant les séances 12 et 13 s'il reste du temps.
+
+- [ ] **Séance 14 — Landing page en anglais**
+  - Temps prévu : 2 h · Temps réel : …
+  - Copie anglaise des textes, page `/en` et lien FR | EN.
+- [ ] **Séance 15 — Revoir le design**
+  - Temps prévu : 2 h · Temps réel : …
 
 ## Finalisation
 
