@@ -75,6 +75,9 @@ Ces séances peuvent passer avant les séances 12 et 13 s'il reste du temps.
   - Copie anglaise des textes, page `/en` et lien FR | EN.
 - [ ] **Séance 15 — Revoir le design**
   - Temps prévu : 2 h · Temps réel : …
+- [ ] **Séance 16 — Filtre des participants selon leurs notes**
+  - Temps prévu : 2 h · Temps réel : …
+  - Dans la liste des participants, afficher au choix les galettes complètement notées, partiellement notées ou non notées.
 
 ## Finalisation
 
