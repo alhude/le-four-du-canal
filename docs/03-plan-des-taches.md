@@ -56,7 +56,7 @@ Chaque séance suit le même rituel :
 - [x] **Séance 9 — Classement (US10)**
   - Temps prévu : 2 h · Temps réel : 30 min
   - Tester avec un jeu de notes qui contient une égalité.
-  - ✅ **Le palier 2 est livrable.**
+  - ✅ Les tests R28 à R30h sont conformes. **Le palier 2 est livrable.**
 
 ## Palier 3 — E-mails
 

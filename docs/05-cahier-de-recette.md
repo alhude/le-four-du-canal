@@ -81,9 +81,9 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R30c | US10 | Affichage mobile | Afficher le classement à 375 px de large | Une carte par galette, pas de défilement horizontal, menu lisible | Conforme | ✅ | 20/12/2026 |
 | R30d | US7 | Classement protégé | Se déconnecter, puis ouvrir `/admin/classement` | Redirection vers la page de connexion | Conforme | ✅ | 20/12/2026 |
 | R30e | US10 | Égalité parfaite (test technique, fait par Claude Code) | Calculer le classement avec deux galettes aux notes identiques | Même rang pour les deux, la suivante saute un rang (1, 1, 3) | 1, 1, 3 avec les notes du jeu A en double et celles du jeu B | ✅ | 20/12/2026 |
-| R30f | US9 | Nombre de notes visible | Regarder une galette complètement notée dans la liste, puis ouvrir ses notes | La liste affiche « Notée : 12 / 12 notes », la page de notes « 12 / 12 notes enregistrées » | | ⏸️ | |
-| R30g | US9 | Retour automatique | Compléter les 12 notes d'une galette et enregistrer. Rouvrir ensuite cette galette | Retour à la liste avec un message de confirmation et, s'il en reste une, un bouton vers la galette suivante. À la réouverture, les notes sont les bonnes | | ⏸️ | |
-| R30h | US7 | Déconnexion sur mobile | Afficher les 3 pages de l'outil à 375 px, aller tout en bas et cliquer sur « Se déconnecter » | Le bouton est en bas de page et plus en haut, il ramène à la page de connexion. Sur ordinateur, il reste en haut | | ⏸️ | |
+| R30f | US9 | Nombre de notes visible | Regarder une galette complètement notée dans la liste, puis ouvrir ses notes | La liste affiche « Notée : 12 / 12 notes », la page de notes « 12 / 12 notes enregistrées » | Conforme | ✅ | 20/12/2026 |
+| R30g | US9 | Retour automatique | Compléter les 12 notes d'une galette et enregistrer. Rouvrir ensuite cette galette | Retour à la liste avec un message de confirmation et, s'il en reste une, un bouton vers la galette suivante. À la réouverture, les notes sont les bonnes | Conforme | ✅ | 20/12/2026 |
+| R30h | US7 | Déconnexion sur mobile | Afficher les 3 pages de l'outil à 375 px, aller tout en bas et cliquer sur « Se déconnecter » | Le bouton est en bas de page et plus en haut, il ramène à la page de connexion. Sur ordinateur, il reste en haut | Conforme | ✅ | 20/12/2026 |
 
 **Jeux de notes pour R28 et R29** (goût / feuilletage / visuel / originalité) :
 
