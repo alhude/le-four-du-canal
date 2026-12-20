@@ -77,6 +77,7 @@ export type Envoi = {
   statut: StatutEnvoi;
   erreur: string | null;
   envoye_le: string;
+  participants: { prenom: string; nom: string };
 };
 
 // Les 100 derniers envois. Renvoie null si la base n'a pas répondu.
@@ -85,7 +86,10 @@ export async function lireEnvois(): Promise<Envoi[] | null> {
   try {
     const { data, error } = await connexionBase()
       .from("envois_email")
-      .select("id, type, destinataire, statut, erreur, envoye_le")
+      // Le nom est lu dans la table « participants », liée à l'envoi.
+      .select(
+        "id, type, destinataire, statut, erreur, envoye_le, participants (prenom, nom)",
+      )
       .order("envoye_le", { ascending: false })
       .limit(100)
       .abortSignal(AbortSignal.timeout(5000)) // 5 secondes au maximum.

@@ -85,7 +85,10 @@ function LigneEnvoi({ envoi }: { envoi: Envoi }) {
           {reussi ? "Envoyé (mode test)" : "Erreur"}
         </span>
       </p>
-      <p>Participant : {envoi.destinataire}</p>
+      <p>
+        {envoi.participants.prenom} {envoi.participants.nom}
+      </p>
+      <p>{envoi.destinataire}</p>
       <p className="texte-petit text-texte-doux">
         {new Date(envoi.envoye_le).toLocaleString("fr-FR", {
           dateStyle: "short",

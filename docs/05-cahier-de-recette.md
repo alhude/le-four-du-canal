@@ -100,6 +100,7 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | ID | US | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
 |----|----|------|--------|------------------|--------|--------|------|
 | R31 | US11 | Confirmation reçue | S'inscrire avec votre propre adresse | E-mail reçu en moins d'une minute, avec le prénom, la galette, la date et l'heure de dépôt | Conforme | ✅ | 20/12/2026 |
+| R31b | US11 | Confirmation en ligne | S'inscrire sur l'URL Vercel avec une adresse inventée | E-mail reçu chez la développeuse, envoi visible dans l'historique | Conforme | ✅ | 20/12/2026 |
 | R32 | US11 | Affichage de l'e-mail | Ouvrir l'e-mail sur téléphone | Mise en page lisible, pas de texte `{{…}}` ou vide | Conforme | ✅ | 20/12/2026 |
 | R33 | US11 | Échec d'envoi | Mettre une clé Resend fausse dans `.env.local`, s'inscrire | L'inscription est enregistrée, l'erreur d'envoi est notée et la page n'annonce pas un e-mail envoyé | Conforme | ✅ | 20/12/2026 |
 | R34 | US12 | Rappel avec confirmation | Cliquer sur « Envoyer le rappel » | Une fenêtre demande confirmation avant l'envoi | | ⏸️ | |
@@ -109,6 +110,7 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R37b | US14 | Historique des envois | Après R31 et R33, ouvrir la page E-mails de l'outil | Un envoi « Envoyé (mode test) » et un envoi « Erreur » sont affichés, avec la date et l'adresse du participant | Conforme | ✅ | 20/12/2026 |
 | R37c | US14 | Affichage mobile | Afficher la page E-mails à 375 px de large | Pas de défilement horizontal, les 3 liens du menu sont lisibles | Conforme | ✅ | 20/12/2026 |
 | R37d | US7 | Historique protégé | Se déconnecter, puis ouvrir `/admin/emails` | Redirection vers la page de connexion | Conforme | ✅ | 20/12/2026 |
+| R37e | US14 | Nom dans l'historique | Ouvrir la page E-mails de l'outil | Chaque envoi affiche le prénom et le nom du participant, puis son adresse | Conforme | ✅ | 20/12/2026 |
 
 ## Tests transverses
 
