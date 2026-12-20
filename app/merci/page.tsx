@@ -84,8 +84,9 @@ async function Confirmation() {
         </p>
       </div>
       <p className="texte-petit text-texte-doux">
-        Notez bien ces informations : aucun e-mail de confirmation n&apos;est
-        envoyé pour le moment.
+        {inscription.envoi === "envoye"
+          ? "Mode test : l'e-mail de confirmation est envoyé uniquement à l'adresse de la développeuse. Vous ne le recevrez pas : notez bien ces informations."
+          : "L'e-mail de confirmation n'a pas pu être envoyé, mais votre inscription est bien enregistrée. Notez bien ces informations."}
       </p>
     </>
   );
@@ -95,9 +96,9 @@ async function Confirmation() {
 function lire(contenu?: string) {
   if (!contenu) return null;
   try {
-    const { prenom, nomGalette } = JSON.parse(contenu);
+    const { prenom, nomGalette, envoi } = JSON.parse(contenu);
     return typeof prenom === "string" && typeof nomGalette === "string"
-      ? { prenom, nomGalette }
+      ? { prenom, nomGalette, envoi }
       : null;
   } catch {
     return null;

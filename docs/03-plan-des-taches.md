@@ -60,8 +60,9 @@ Chaque séance suit le même rituel :
 
 ## Palier 3 — E-mails
 
-- [ ] **Séance 10 — E-mail de confirmation (US11, US14)**
-  - Temps prévu : 2 h · Temps réel : …
+- [x] **Séance 10 — E-mail de confirmation (US11, US14)**
+  - Temps prévu : 2 h · Temps réel : 30 min
+  - ✅ L'e-mail part en mode test après chaque inscription, et les tests R31 à R33 et R37 à R37d sont conformes.
 - [ ] **Séance 11 — Rappel et résultats avec les boutons (US12, US13)**
   - Temps prévu : 2 h · Temps réel : …
   - ✅ **Le palier 3 est livrable.**

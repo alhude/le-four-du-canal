@@ -83,7 +83,13 @@ export default function PageReglement() {
               parent.
             </p>
             <p>
-              Ces données servent uniquement à organiser le concours. Seule
+              Votre e-mail sert aussi à vous envoyer les messages du concours,
+              avec le service Resend. Pendant les essais, ces messages arrivent
+              uniquement chez la développeuse du site.
+            </p>
+            <p>
+              Ces données servent uniquement à organiser le concours. En dehors
+              de ces essais, seule
               l&apos;organisatrice y a accès, et elle les supprime un mois après
               l&apos;événement. Pour les consulter, les corriger ou les faire
               supprimer avant, écrivez à {boutique.email}.

@@ -11,9 +11,9 @@ Le concours est fictif, mais les inscriptions sont réellement enregistrées : u
 
 Prérequis : Node.js, npm et un compte Supabase gratuit.
 
-1. Créer un projet sur [Supabase](https://supabase.com), puis exécuter dans son éditeur SQL le contenu de `supabase/participants.sql`, puis celui de `supabase/limite-places.sql` et enfin celui de `supabase/notes.sql`.
+1. Créer un projet sur [Supabase](https://supabase.com), puis exécuter dans son éditeur SQL le contenu de `supabase/participants.sql`, puis celui de `supabase/limite-places.sql` puis celui de `supabase/notes.sql` et enfin celui de `supabase/envois-email.sql`.
 2. Dans Supabase, créer le compte de l'organisatrice (**Authentication > Users > Add user**, avec **Auto Confirm User**), puis désactiver **Allow new users to sign up** dans les réglages de connexion.
-3. Copier `.env.example` sous le nom `.env.local` et y remplir les quatre réglages : adresse du projet, clé secrète, clé publique et e-mail de l'organisatrice. Ce fichier ne doit jamais aller sur GitHub.
+3. Copier `.env.example` sous le nom `.env.local` et y remplir les six réglages : adresse du projet, clé secrète, clé publique, e-mail de l'organisatrice, clé [Resend](https://resend.com) et adresse du compte Resend. Ce fichier ne doit jamais aller sur GitHub.
 4. Installer et lancer :
 
 ```bash
@@ -35,13 +35,14 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Notes du jury** (`/admin/notes/…`, depuis la liste) : 3 jurés × 4 critères, notes entières de 0 à 10. Seule une galette déposée peut être notée, et son dépôt ne peut plus être annulé tant que des notes sont saisies. La saisie peut se faire en plusieurs fois, et la liste indique le nombre de notes de chaque galette. Une fois les 12 notes enregistrées, on revient à la liste, qui propose la galette suivante.
 - **Classement** (`/admin/classement`) : total sur 40 calculé automatiquement, égalités départagées par le goût, podium avec les prix et liste des galettes non classées. En cas d'égalité parfaite, les galettes sont ex æquo et les prix sont à décider avec le jury.
 - **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher, et un bandeau en haut de chaque page indique que le concours est fictif.
-- **Pas encore fait** : e-mails (séances 10 et 11).
+- **E-mail de confirmation**, en **mode test** : il part après chaque inscription, mais arrive uniquement à l'adresse de la développeuse. La page de confirmation et l'outil (`/admin/emails`, avec l'historique des envois) l'indiquent. Si l'envoi échoue, l'inscription reste enregistrée.
+- **Pas encore fait** : e-mails de rappel et de résultats (séance 11).
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
 ## Limites connues
 
 - Le site en ligne et la version locale utilisent la **même base de données** : un essai sur l'un compte aussi sur l'autre.
-- Aucun e-mail n'est envoyé pour le moment, et la page de confirmation l'indique.
+- Les participants ne reçoivent aucun e-mail : il faudrait un nom de domaine vérifié dans Resend. Un envoi échoué n'est pas relancé automatiquement.
 - Pas de récupération de mot de passe dans l'outil : il se change dans Supabase.
 - Pas de liste d'attente ni de désinscription en ligne.
 - Les données ne s'effacent pas toutes seules : l'organisatrice doit les supprimer un mois après l'événement.
@@ -49,7 +50,7 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 ## Mettre en ligne
 
 1. Sur [Vercel](https://vercel.com), importer le dépôt GitHub.
-2. Ajouter `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_PUBLISHABLE_KEY` et `ORGANISATRICE_EMAIL` dans **Environment Variables**, avec les valeurs de `.env.local`.
+2. Ajouter `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `ORGANISATRICE_EMAIL`, `RESEND_API_KEY` et `EMAIL_TEST` dans **Environment Variables**, avec les valeurs de `.env.local`.
 3. Cliquer sur **Deploy**. Ensuite, chaque envoi sur la branche `main` de GitHub met le site à jour.
 
 Après un changement de réglage dans Vercel, il faut relancer un déploiement pour qu'il soit pris en compte.

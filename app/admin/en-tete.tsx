@@ -6,6 +6,7 @@ import { boutique } from "@/lib/concours";
 const pages = [
   { adresse: "/admin", nom: "Participants" },
   { adresse: "/admin/classement", nom: "Classement" },
+  { adresse: "/admin/emails", nom: "E-mails" },
 ];
 
 // En-tête des pages de l'outil : navigation, et bouton de déconnexion sur grand écran.

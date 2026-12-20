@@ -3,9 +3,12 @@
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { envoyerEmail } from "@/lib/emails";
+import { modeleConfirmation } from "@/lib/modele-confirmation";
 import { lireEtatInscriptions } from "@/lib/places";
 import { connexionBase } from "@/lib/supabase";
 import {
+  garnitures,
   lireFormulaire,
   normaliserTelephone,
   verifier,
@@ -50,7 +53,7 @@ export async function inscrire(
   }
 
   // 3. Enregistrer l'inscription dans Supabase.
-  const codeErreur = await enregistrer(valeurs);
+  const { id, codeErreur } = await enregistrer(valeurs);
   if (codeErreur === "23505") {
     // 23505 : code de la base quand l'e-mail existe déjà.
     return refuser({ email: "Cette adresse est déjà inscrite." });
@@ -59,18 +62,38 @@ export async function inscrire(
     // La dernière place vient d'être prise par quelqu'un d'autre.
     return refuserCarClos();
   }
-  if (codeErreur) {
+  if (!id) {
     return refuser(
       {},
       "Votre inscription n'a pas pu être enregistrée. Veuillez réessayer dans quelques minutes.",
     );
   }
 
-  // 4. Garder le prénom et la galette 10 minutes pour la page de confirmation.
+  // 4. Envoyer l'e-mail de confirmation. Un échec n'annule pas l'inscription.
+  const destinataire = valeurs.email.toLowerCase();
+  const envoi = await envoyerEmail(
+    "confirmation",
+    id,
+    destinataire,
+    modeleConfirmation({
+      prenom: valeurs.prenom,
+      nomGalette: valeurs.nomGalette,
+      garniture:
+        garnitures.find((g) => g.valeur === valeurs.garniture)?.texte ??
+        valeurs.garniture,
+      destinataire,
+    }),
+  );
+
+  // 5. Garder le prénom, la galette et le résultat de l'envoi 10 minutes pour la page de confirmation.
   // Un cookie évite d'afficher le prénom dans l'adresse de la page.
   (await cookies()).set(
     "inscription",
-    JSON.stringify({ prenom: valeurs.prenom, nomGalette: valeurs.nomGalette }),
+    JSON.stringify({
+      prenom: valeurs.prenom,
+      nomGalette: valeurs.nomGalette,
+      envoi,
+    }),
     {
       httpOnly: true,
       sameSite: "lax",
@@ -84,10 +107,12 @@ export async function inscrire(
 
 const CODE_COMPLET = "complet";
 
-// Renvoie null si tout va bien, sinon un code d'erreur.
-async function enregistrer(valeurs: Valeurs): Promise<string | null> {
+// Renvoie le numéro de l'inscription, ou un code d'erreur.
+async function enregistrer(
+  valeurs: Valeurs,
+): Promise<{ id?: string; codeErreur?: string }> {
   try {
-    const { error } = await connexionBase()
+    const { data, error } = await connexionBase()
       .from("participants")
       .insert({
         prenom: valeurs.prenom,
@@ -102,19 +127,23 @@ async function enregistrer(valeurs: Valeurs): Promise<string | null> {
         parent_nom: valeurs.mineur ? valeurs.parentNom : null,
         parent_email: valeurs.mineur ? valeurs.parentEmail.toLowerCase() : null,
         autorisation_parentale: valeurs.mineur && valeurs.autorisation,
-      });
-    if (!error) return null;
+      })
+      .select("id")
+      .single();
+    if (!error) return { id: data.id };
     // Message envoyé par la base (voir supabase/limite-places.sql).
-    if (error.message === "CONCOURS_COMPLET") return CODE_COMPLET;
+    if (error.message === "CONCOURS_COMPLET") {
+      return { codeErreur: CODE_COMPLET };
+    }
     if (error.code !== "23505") {
       console.error("Inscription non enregistrée :", error.code, error.message);
     }
-    return error.code || "inconnu";
+    return { codeErreur: error.code || "inconnu" };
   } catch (erreur) {
     console.error(
       "Inscription non enregistrée :",
       erreur instanceof Error ? erreur.message : "erreur inconnue",
     );
-    return "inconnu";
+    return { codeErreur: "inconnu" };
   }
 }
