@@ -78,7 +78,7 @@ Ces séances peuvent passer avant les séances 12 et 13 s'il reste du temps.
   - Inspirée de la maquette `docs/design-v2.html` : titres en Anton, brun nuit, bloc d'accueil sombre avec la photo fondue, sections alternées, boutons en pilule (pages publiques, outil organisatrice, e-mails).
   - ✅ Les tests R44 à R51 sont conformes.
 - [x] **Séance 16 — Filtre des participants selon leurs notes (US15)**
-  - Temps prévu : 2 h · Temps réel : …
+  - Temps prévu : 2 h · Temps réel : 25 min
   - Dans la liste des participants, afficher au choix les galettes complètement notées, partiellement notées ou non notées : boutons en pilule sur ordinateur, liste déroulante sur téléphone.
   - ✅ Les tests R52 à R57 sont conformes.
 
