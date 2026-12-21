@@ -8,6 +8,7 @@ export default function PageIntrouvable() {
       <EnTeteSimple />
       <main className="conteneur pt-4 pb-12">
         <div className="carte mx-auto flex max-w-[720px] flex-col gap-4">
+          <p className="sur-titre">Erreur 404</p>
           <h1>Page introuvable</h1>
           <p>Cette adresse ne correspond à aucune page du concours.</p>
           <Link href="/" className="btn-principal self-start">

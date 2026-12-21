@@ -16,7 +16,7 @@ export default function PageNotes({ params }: PageProps<"/admin/notes/[id]">) {
   return (
     <>
       <EnTeteAdmin />
-      <main className="conteneur flex flex-col gap-6 pt-4 pb-12">
+      <main className="conteneur flex flex-col gap-6 pt-8 pb-12 md:pt-12">
         <Link
           href="/admin"
           className="inline-flex min-h-11 items-center self-start"

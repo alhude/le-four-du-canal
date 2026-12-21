@@ -15,6 +15,8 @@ const couleurs = {
   pate: "#F3E6CF",
   texte: "#3B2A1A",
   texteDoux: "#6B5744",
+  nuit: "#1F1813", // Brun nuit : en-tête de l'e-mail
+  dore: "#C9962B", // Sur-titre sur le brun nuit
 };
 
 export type Email = { sujet: string; html: string; texte: string };
@@ -26,9 +28,12 @@ type Bloc =
   | { lignes: { gras?: string; texte: string }[] };
 
 const titre =
-  "margin:0 0 12px;font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;";
+  "margin:0 0 12px;font-family:Anton,Impact,'Arial Narrow',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.01em;line-height:1.1;";
 
-// Mise en page commune : bandeau du mode test, carte blanche, mention fictive.
+// Mise en page commune : bandeau du mode test, en-tête brun nuit,
+// carte blanche, mention fictive.
+// Titres : Anton en majuscules. Beaucoup de messageries ne chargent pas les
+// polices web : elles affichent alors Impact, Arial Narrow ou Arial.
 function composer(
   sujet: string,
   destinataire: string,
@@ -56,7 +61,7 @@ function composer(
   const corps = tous
     .map((b) =>
       "titre" in b
-        ? `<h${b.niveau ?? 2} style="${titre}font-size:${b.niveau === 1 ? 28 : 20}px;">${proteger(b.titre)}</h${b.niveau ?? 2}>`
+        ? `<h${b.niveau ?? 2} style="${titre}font-size:${b.niveau === 1 ? 32 : 22}px;">${proteger(b.titre)}</h${b.niveau ?? 2}>`
         : `<p style="margin:0 0 16px;">${b.lignes
             .map(
               (l) =>
@@ -80,8 +85,11 @@ function composer(
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:${couleurs.texte};word-break:break-word;">
 <tr><td style="padding:12px 16px;background:${couleurs.pate};border-radius:12px;font-size:14px;">${proteger(modeTest)}</td></tr>
 <tr><td style="height:16px;"></td></tr>
-<tr><td style="padding:24px 24px 8px;background:${couleurs.farine};border-radius:16px;">
-<p style="margin:0 0 16px;font-weight:600;">${proteger(boutique.nom)}</p>
+<tr><td style="padding:20px 24px;background:${couleurs.nuit};border-radius:20px 20px 0 0;">
+<p style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:${couleurs.dore};">Concours de galettes des rois</p>
+<p style="margin:4px 0 0;font-size:18px;font-weight:600;color:#FFFFFF;">${proteger(boutique.nom)}</p>
+</td></tr>
+<tr><td style="padding:24px 24px 8px;background:${couleurs.farine};border-radius:0 0 20px 20px;">
 ${corps}
 </td></tr>
 <tr><td style="padding:16px;"><p style="margin:0;font-size:14px;color:${couleurs.texteDoux};">${proteger(fictif)}</p></td></tr>

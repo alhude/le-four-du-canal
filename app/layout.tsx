@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import "./globals.css";
 
 // Polices du design system (docs/04-design-system.md)
-// Fraunces : titres (graisse 600) · Inter : texte (graisses 400 et 600)
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Anton : titres (graisse unique 400) · Inter : texte (graisses 400 et 600)
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
-  weight: ["600"],
+  weight: "400",
 });
 
 const inter = Inter({
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
+      className={`${anton.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* Bandeau d'honnêteté, affiché en haut de toutes les pages. */}

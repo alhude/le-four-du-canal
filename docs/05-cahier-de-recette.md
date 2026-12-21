@@ -128,6 +128,14 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R41 | README | Suivre le README sur un dossier vierge | Le projet démarre sans aide supplémentaire | Copie neuve installée et lancée avec succès, avec la base Supabase existante (vérifié par Claude Code, refait à la séance 12 avec 6 réglages et 4 fichiers SQL) | ✅ | 21/12/2026 |
 | R42 | Page introuvable | Ouvrir une adresse inconnue, par exemple `/design` | Une page « Page introuvable » en français, avec un bouton vers la page du concours | Conforme | ✅ | 21/12/2026 |
 | R43 | **Parcours principal de la démo** (téléphone, en ligne) | Inscription avec une erreur corrigée, e-mail reçu, connexion, dépôt, notes, classement, envoi du rappel | Chaque étape fonctionne comme prévu | Conforme, sur téléphone et en ligne | ✅ | 21/12/2026 |
+| R44 | Design v2 : accueil sur téléphone | Ouvrir l'accueil à 375 px de large | Photo au-dessus du titre, fondue vers le bas ; rien ne déborde, le titre passe à la ligne | Conforme | ✅ | 21/12/2026 |
+| R45 | Design v2 : accueil sur ordinateur | Ouvrir l'accueil en plein écran, sans faire défiler | Photo à droite fondue vers la gauche ; bouton « Je m'inscris » visible en entier, sur une ligne | Conforme | ✅ | 21/12/2026 |
+| R46 | Design v2 : titres et sur-titres | Parcourir la page d'accueil | Titres en Anton majuscules, texte en Inter ; chaque section a son sur-titre précédé d'un trait (doré sur fond sombre, brun sur fond clair) | Conforme | ✅ | 21/12/2026 |
+| R47 | Design v2 : alternance des sections | Faire défiler la page jusqu'en bas | Sections sombres et claires en alternance, pied de page sombre ; écart raisonnable entre l'accueil et « Le jour J » | Conforme | ✅ | 21/12/2026 |
+| R48 | Design v2 : clavier sur fond sombre | Parcourir la page avec la touche Tab | Contour de focus toujours visible : doré sur fond sombre, brun sur fond clair | Conforme | ✅ | 21/12/2026 |
+| R49 | Design v2 : formulaire d'inscription | Valider avec un e-mail incorrect | Erreur sous le champ, saisie conservée, boutons en pilule | Conforme | ✅ | 21/12/2026 |
+| R50 | Design v2 : outil organisatrice | Se connecter, ouvrir Participants, Classement et E-mails | En-tête sombre, page en cours soulignée en doré, tableaux lisibles, « Se déconnecter » lisible sur ordinateur et téléphone | Conforme | ✅ | 21/12/2026 |
+| R51 | Design v2 : e-mail | Faire une inscription de test et ouvrir l'e-mail reçu | En-tête sombre avec le nom de la boutique, titres en majuscules, bandeau « Mode test » présent | Conforme | ✅ | 21/12/2026 |
 
 ---
 

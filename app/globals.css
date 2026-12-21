@@ -10,7 +10,10 @@
   --color-creme: #fbf6ec; /* Fond des pages */
   --color-farine: #ffffff; /* Cartes et formulaires */
   --color-pate: #f3e6cf; /* Sections alternées, FAQ */
-  --color-dore: #c9962b; /* Décoratif uniquement (jamais pour du texte) */
+  --color-nuit: #1f1813; /* Brun nuit : bloc d'accueil, sections sombres */
+  --color-nuit-clair: #2b211a; /* Cartes posées sur le brun nuit */
+  --color-creme-clair: #efe6d8; /* Texte courant sur le brun nuit */
+  --color-dore: #c9962b; /* Décoratif ; texte permis seulement sur le brun nuit */
   --color-brun: #8a5a1f; /* Boutons et liens (brun feuilletage) */
   --color-brun-cuit: #6e4515; /* Survol et appui */
   --color-texte: #3b2a1a; /* Titres et texte courant (brun foncé) */
@@ -20,13 +23,15 @@
   --color-erreur: #b3261e; /* Rouge cerise */
 
   /* Polices (chargées dans app/layout.tsx) */
-  --font-titre: var(--font-fraunces), Georgia, serif;
+  --font-titre: var(--font-anton), Impact, "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
 
   /* Arrondis */
   --radius-champ: 8px;
-  --radius-bouton: 12px;
-  --radius-carte: 16px;
+  --radius-bouton: 999px; /* Boutons en pilule */
+  --radius-info: 12px; /* Bandeaux d'info */
+  --radius-carte: 20px;
+  --radius-accueil: 28px; /* Bloc d'accueil sombre */
 
   /* Ombre des cartes */
   --shadow-carte: 0 2px 12px rgba(59, 42, 26, 0.08);
@@ -56,19 +61,23 @@
     line-height: 1.6;
   }
 
+  /* Titres : Anton, en majuscules, une seule graisse (jamais en gras) */
   h1,
   h2,
   h3 {
     font-family: var(--font-titre);
-    font-weight: 600;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--color-texte);
-    line-height: 1.2;
+    line-height: 1.05;
+    overflow-wrap: break-word;
   }
   h1 {
-    font-size: 36px;
+    font-size: 32px;
   }
   h2 {
-    font-size: 28px;
+    font-size: 26px;
   }
   h3 {
     font-size: 20px;
@@ -84,13 +93,14 @@
       font-size: 18px;
     }
     h1 {
-      font-size: 56px;
+      font-size: 44px;
     }
     h2 {
-      font-size: 36px;
+      font-size: 32px;
     }
+
     h3 {
-      font-size: 24px;
+      font-size: 22px;
     }
   }
 
@@ -122,16 +132,86 @@
     font-size: 14px;
   }
 
-  /* Boutons : hauteur 48 px, arrondi 12 px */
+  /* H1 du bloc d'accueil : 36 px sur mobile, 56 px sur ordinateur.
+     H2 de section : 30 px sur mobile, 40 px sur ordinateur. */
+  .titre-accueil {
+    font-size: 36px;
+  }
+  .titre-section {
+    font-size: 30px;
+  }
+  @media (min-width: 768px) {
+    .titre-accueil {
+      font-size: 56px;
+    }
+    .titre-section {
+      font-size: 40px;
+    }
+  }
+
+  /* Sections : 48 px en haut et en bas sur mobile, 96 px sur ordinateur */
+  .section {
+    padding-block: 48px;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 96px;
+    }
+  }
+
+  /* Sur-titre : petit texte en majuscules précédé d'un trait */
+  .sur-titre {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    color: var(--color-brun);
+  }
+  .sur-titre::before {
+    content: "";
+    flex-shrink: 0;
+    width: 32px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  /* Fond sombre (brun nuit) : titres blancs, texte crème clair,
+     liens blancs, focus doré. Le brun feuilletage y est interdit. */
+  .fond-sombre {
+    background: var(--color-nuit);
+    color: var(--color-creme-clair);
+  }
+  .fond-sombre :is(h1, h2, h3) {
+    color: #ffffff;
+  }
+  .fond-sombre .sur-titre {
+    color: var(--color-dore);
+  }
+  .fond-sombre a:not([class*="btn-"]) {
+    color: #ffffff;
+  }
+  .fond-sombre a:not([class*="btn-"]):hover {
+    color: var(--color-creme-clair);
+  }
+  .fond-sombre :focus-visible {
+    outline-color: var(--color-dore);
+  }
+
+  /* Boutons en pilule, hauteur 52 px */
   .btn-principal,
   .btn-secondaire,
+  .btn-clair,
   .btn-danger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 48px;
-    padding: 0 24px;
+    min-height: 52px;
+    padding: 0 28px;
     border-radius: var(--radius-bouton);
     border: 2px solid transparent;
     font-weight: 600;
@@ -163,6 +243,29 @@
     border-color: var(--color-brun-cuit);
     color: var(--color-brun-cuit);
   }
+  /* Bouton clair : sur fond sombre uniquement */
+  .btn-clair {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--color-nuit);
+  }
+  .btn-clair:hover,
+  .btn-clair:active {
+    background: var(--color-pate);
+    border-color: var(--color-pate);
+    color: var(--color-nuit);
+  }
+  /* Sur fond sombre, le bouton secondaire devient blanc */
+  .fond-sombre .btn-secondaire {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  .fond-sombre .btn-secondaire:hover,
+  .fond-sombre .btn-secondaire:active {
+    border-color: var(--color-creme-clair);
+    background: var(--color-nuit-clair);
+    color: #ffffff;
+  }
   .btn-danger {
     background: transparent;
     border-color: var(--color-erreur);
@@ -174,7 +277,7 @@
     color: #ffffff;
   }
 
-  /* Champ de formulaire : hauteur 48 px, bordure sable, arrondi 8 px */
+  /* Champ de formulaire : hauteur 48 px, bordure brun doux, arrondi 8 px */
   .libelle {
     display: block;
     margin-bottom: 4px;
@@ -222,7 +325,7 @@
     accent-color: var(--color-brun);
   }
 
-  /* Carte : fond blanc, arrondi 16 px, ombre légère, marge intérieure 24 px */
+  /* Carte : fond blanc, arrondi 20 px, ombre légère, marge intérieure 24 px */
   .carte {
     background: var(--color-farine);
     border-radius: var(--radius-carte);
@@ -248,7 +351,7 @@
     align-items: flex-start;
     gap: 12px;
     padding: 16px;
-    border-radius: var(--radius-bouton);
+    border-radius: var(--radius-info);
     background: var(--color-pate);
     color: var(--color-texte);
   }

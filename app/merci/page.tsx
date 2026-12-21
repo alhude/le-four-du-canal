@@ -38,8 +38,8 @@ async function Confirmation() {
       <div className="carte flex flex-col gap-4">
         <h1>Aucune inscription récente</h1>
         <p>
-          Cette page s&apos;affiche juste après une inscription, pendant
-          10 minutes. Si vous avez déjà vu votre confirmation, votre inscription
+          Cette page s&apos;affiche juste après une inscription, pendant 10
+          minutes. Si vous avez déjà vu votre confirmation, votre inscription
           est bien enregistrée.
         </p>
       </div>
@@ -70,16 +70,18 @@ async function Confirmation() {
           inscrite au concours.
         </p>
       </div>
-      <div className="flex flex-col gap-3 rounded-carte bg-pate p-6">
+      <div className="fond-sombre flex flex-col gap-4 rounded-carte p-6 md:p-8">
+        <p className="sur-titre">Le jour J</p>
         <h2>Rendez-vous le {concours.date.toLowerCase()}</h2>
         <ul className="flex flex-col gap-2">
           {deroule.map((etape) => (
             <li key={etape.heure}>
-              <strong>{etape.heure}</strong> · {etape.titre}
+              <strong className="text-dore">{etape.heure}</strong> ·{" "}
+              {etape.titre}
             </li>
           ))}
         </ul>
-        <p className="texte-petit text-texte-doux">
+        <p className="texte-petit">
           {boutique.nom}, {boutique.adresse} (adresse fictive)
         </p>
       </div>

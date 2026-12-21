@@ -13,7 +13,10 @@ export default function PageReglement() {
       <EnTeteSimple />
       <main className="conteneur pt-4 pb-12">
         <div className="mx-auto flex max-w-[720px] flex-col gap-8">
-          <h1>Règlement du concours</h1>
+          <div className="flex flex-col gap-4">
+            <p className="sur-titre">Concours de galettes des rois</p>
+            <h1>Règlement du concours</h1>
+          </div>
           <p className="bandeau-info">
             Projet de formation : ce règlement est un texte simple, sans
             validation juridique. La boutique et ses coordonnées sont fictives.
@@ -22,8 +25,8 @@ export default function PageReglement() {
           <Article titre="1. Participation">
             <p>
               Le concours est gratuit et réservé aux amateurs, majeurs ou
-              mineurs. Chaque personne présente une seule galette et s&apos;inscrit
-              avec sa propre adresse e-mail.
+              mineurs. Chaque personne présente une seule galette et
+              s&apos;inscrit avec sa propre adresse e-mail.
             </p>
             <p>
               Un mineur doit avoir l&apos;autorisation d&apos;un parent, dont le
@@ -89,10 +92,9 @@ export default function PageReglement() {
             </p>
             <p>
               Ces données servent uniquement à organiser le concours. En dehors
-              de ces essais, seule
-              l&apos;organisatrice y a accès, et elle les supprime un mois après
-              l&apos;événement. Pour les consulter, les corriger ou les faire
-              supprimer avant, écrivez à {boutique.email}.
+              de ces essais, seule l&apos;organisatrice y a accès, et elle les
+              supprime un mois après l&apos;événement. Pour les consulter, les
+              corriger ou les faire supprimer avant, écrivez à {boutique.email}.
             </p>
           </Article>
 

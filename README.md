@@ -25,7 +25,7 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 
 ## Ce qui fonctionne réellement
 
-- **Design system** appliqué à toutes les pages (polices Fraunces et Inter, couleurs, boutons, champs, cartes) : voir `docs/04-design-system.md` et `app/globals.css`.
+- **Design system** (version 2, séance bonus 15) appliqué à toutes les pages et aux e-mails : titres en Anton majuscules, texte en Inter, grand bloc d'accueil brun nuit avec la photo fondue, sections sombres et claires en alternance, boutons en pilule. Voir `docs/04-design-system.md`, `app/globals.css` et la maquette `docs/design-v2.html`. Dans les e-mails, certaines messageries n'affichent pas Anton et la remplacent par Impact ou Arial.
 - **Page de présentation du concours** (page d'accueil) : date et lieu, déroulé, critères, jury, prix, FAQ et infos pratiques. Les textes du concours se modifient surtout dans `lib/concours.ts`.
 - **Inscription** : le formulaire enregistre les participants dans Supabase. Les erreurs s'affichent sous les champs, la saisie est conservée et un e-mail déjà inscrit est refusé.
 - **Pages** `/merci` (confirmation), `/reglement` (texte simple, sans validation juridique) et une page « Page introuvable » pour les adresses inconnues.

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette design v2</title>
+<meta name="claude:search" content="Maquette d'un nouveau style pour la page d'un concours de galettes des rois : grand bloc d'accueil sombre aux coins arrondis, titres condensés en majuscules, bouton pilule, déroulé de la journée et formulaire d'inscription. Une planche en bas résume les couleurs, polices et composants à transmettre au développement.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--creme:#FBF6EC;--pate:#F3E6CF;--nuit:#1F1813;--nuit2:#2B211A;--dore:#C9962B;--brun:#8A5A1F;--cuit:#6E4515;--ink:#3B2A1A;--doux:#6B5744;--sable:#E2D3B8;--blanc:#fff}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:.005em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+.note{background:var(--pate);font-size:14px;text-align:center;padding:8px 16px;color:var(--doux)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo svg{flex:none}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none}nav a:first-child{border-bottom:2px solid var(--ink);padding-bottom:4px}
+.hero{background:var(--nuit);color:var(--blanc);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;min-height:520px}
+.hero .txt{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:20px;position:relative;z-index:1}
+.eye{display:flex;align-items:center;gap:12px;color:var(--dore);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.18em}
+.eye::before{content:"";width:34px;height:2px;background:var(--dore)}
+.hero h1{font-size:clamp(40px,6vw,76px)}
+.hero p{margin:0;max-width:34em;color:#EFE6D8;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:15px}
+.facts b{display:block;color:var(--dore);font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 16px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.clair{background:var(--blanc);color:var(--nuit)}
+.btn.clair:hover{background:var(--pate)}
+.btn.plein{background:var(--brun);color:var(--blanc)}
+.btn.plein:hover{background:var(--cuit)}
+.btn.contour{background:transparent;color:var(--brun);box-shadow:inset 0 0 0 2px var(--brun)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--dore);outline-offset:2px}
+.places{font-size:14px;color:#EFE6D8;width:min(320px,100%)}
+.bar{height:6px;background:rgba(255,255,255,.15);border-radius:6px;margin-top:6px}
+.bar i{display:block;height:100%;width:10%;background:var(--dore);border-radius:6px}
+.pic{position:relative;background:radial-gradient(circle at 60% 45%,#3a2c20,#1F1813 70%)}
+.pic::before{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(90deg,var(--nuit),transparent);z-index:1}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+section{padding:clamp(48px,7vw,96px) 0}
+.titre{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.titre h2{font-size:clamp(34px,4.2vw,52px);color:var(--ink)}
+.titre .eye{color:var(--brun)}.titre .eye::before{background:var(--brun)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:var(--blanc);border-radius:20px;padding:28px;box-shadow:0 2px 12px rgba(59,42,26,.08)}
+.step .h{font-family:Anton,Impact,sans-serif;font-size:44px;color:var(--brun);line-height:1}
+.step h3{font-size:22px;margin:12px 0 6px}
+.step p{margin:0;color:var(--doux)}
+.sombre{background:var(--nuit);color:var(--blanc)}
+.sombre .titre h2{color:var(--blanc)}.sombre .titre .eye{color:var(--dore)}.sombre .titre .eye::before{background:var(--dore)}
+.crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a2e25;border-radius:20px;overflow:hidden}
+.crit div{background:var(--nuit2);padding:26px}
+.crit b{font-family:Anton,Impact,sans-serif;font-size:40px;color:var(--dore);font-weight:400;display:block}
+.crit span{color:#EFE6D8}
+.form{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.card{background:var(--blanc);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 2px 12px rgba(59,42,26,.08)}
+.bandeau{background:var(--pate);border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:22px;display:flex;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select{width:100%;height:48px;border:1.5px solid var(--doux);border-radius:10px;padding:0 14px;font:16px Inter,sans-serif;color:var(--ink);background:var(--blanc)}
+.err input{border-color:#B3261E}.err small{color:#B3261E;font-size:14px;display:block;margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:18px 0 22px}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brun)}
+.f{margin-bottom:16px}
+.planche{border-top:1px solid var(--sable)}
+.tok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw div{width:96px;font-size:13px}
+.sw i{display:block;height:56px;border-radius:12px;margin-bottom:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.chg{margin:0;padding-left:18px}.chg li{margin-bottom:6px}
+footer{background:var(--nuit);color:#EFE6D8;font-size:14px;padding:28px 0;text-align:center}
+@media(max-width:860px){
+ nav{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:22px}
+ .pic{height:240px;order:-1}
+ .pic::before{inset:auto 0 0 0;width:100%;height:55%;background:linear-gradient(0deg,var(--nuit),transparent)}
+ .steps,.form,.tok{grid-template-columns:minmax(0,1fr)}
+ .crit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="note">Maquette du nouveau style (séance bonus 15) · contenus d'exemple, concours fictif</div>
+<div class="wrap">
+ <header>
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#3B2A1A" stroke-width="1.5"/><path d="M9 21l2-9 4 5 2-7 2 7 4-5 2 9z" fill="#C9962B"/></svg>Le Four du Canal</div>
+  <nav><a href="#">Accueil</a><a href="#deroule">Déroulé</a><a href="#criteres">Critères</a><a href="#inscription">Inscription</a><a href="#">FAQ</a></nav>
+ </header>
+
+ <div class="hero">
+  <div class="txt">
+   <div class="eye">Concours amateur · Gratuit</div>
+   <h1>Le grand concours de la galette des rois</h1>
+   <p>Pâtissiers amateurs, à vos rouleaux ! Présentez votre plus belle galette à notre jury et tentez de remporter la fève d'or.</p>
+   <div class="facts"><div><b>Quand</b>Samedi 9 janvier, 10 h – 17 h</div><div><b>Où</b>À la boutique, 12 quai du Canal</div></div>
+   <div class="cta"><a class="btn clair" href="#inscription">Je m'inscris <span aria-hidden="true">→</span></a>
+    <div class="places">27 places restantes sur 30<div class="bar"><i></i></div></div></div>
+  </div>
+  <div class="pic" role="img" aria-label="Galette des rois dorée, vue de dessus">
+   <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <radialGradient id="g" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#F2C46B"/><stop offset=".6" stop-color="#D49234"/><stop offset="1" stop-color="#9C5E1C"/></radialGradient>
+     <clipPath id="c"><circle cx="270" cy="250" r="168"/></clipPath>
+    </defs>
+    <ellipse cx="290" cy="440" rx="190" ry="26" fill="#000" opacity=".35"/>
+    <circle cx="270" cy="262" r="186" fill="#E7DCCB"/>
+    <circle cx="270" cy="262" r="186" fill="none" stroke="#C9BBA4" stroke-width="2"/>
+    <circle cx="270" cy="256" r="176" fill="#A8661F"/>
+    <circle cx="270" cy="250" r="168" fill="url(#g)"/>
+    <g clip-path="url(#c)" stroke="#8A5A1F" stroke-width="3" opacity=".55" fill="none">
+     <path d="M90 140 Q270 60 450 140 M90 190 Q270 110 450 190 M90 240 Q270 160 450 240 M90 290 Q270 210 450 290 M90 340 Q270 260 450 340 M90 390 Q270 310 450 390 M90 440 Q270 360 450 440"/>
+     <path d="M90 100 Q270 180 450 100 M90 150 Q270 230 450 150 M90 200 Q270 280 450 200 M90 250 Q270 330 450 250 M90 300 Q270 380 450 300 M90 350 Q270 430 450 350" opacity=".7"/>
+    </g>
+    <path d="M150 170 A168 168 0 0 1 300 86" stroke="#FFF3D6" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
+    <g transform="translate(372 108) rotate(14)"><path d="M0 40 L6 6 L22 26 L34 0 L46 26 L62 6 L68 40 Z" fill="#C9962B" stroke="#8A5A1F" stroke-width="2"/><rect x="0" y="38" width="68" height="10" fill="#B07D20"/></g>
+    <circle cx="120" cy="430" r="5" fill="#C9962B" opacity=".7"/><circle cx="440" cy="400" r="4" fill="#C9962B" opacity=".6"/><circle cx="460" cy="90" r="3" fill="#C9962B" opacity=".5"/>
+   </svg>
+  </div>
+ </div>
+</div>
+
+<section id="deroule"><div class="wrap">
+ <div class="titre"><div class="eye">Le jour J</div><h2>Le déroulé de la journée</h2></div>
+ <div class="steps">
+  <div class="step"><div class="h">10 h</div><h3>Dépôt des galettes</h3><p>Apportez votre galette à la boutique, avec son nom et sa garniture.</p></div>
+  <div class="step"><div class="h">14 h</div><h3>Dégustation du jury</h3><p>Trois jurés notent chaque galette à l'aveugle, sur quatre critères.</p></div>
+  <div class="step"><div class="h">17 h</div><h3>Résultats</h3><p>Annonce du podium et remise de la fève d'or à la boutique.</p></div>
+ </div>
+</div></section>
+
+<section class="sombre" id="criteres"><div class="wrap">
+ <div class="titre"><div class="eye">Notation sur 40</div><h2>Quatre critères, trois jurés</h2></div>
+ <div class="crit">
+  <div><b>/10</b><span>Goût</span></div><div><b>/10</b><span>Feuilletage et cuisson</span></div><div><b>/10</b><span>Aspect visuel</span></div><div><b>/10</b><span>Originalité</span></div>
+ </div>
+</div></section>
+
+<section id="inscription"><div class="wrap form">
+ <div class="titre"><div class="eye">30 places</div><h2>Inscrivez votre galette</h2><p style="margin:0;color:var(--doux)">Une galette par personne. Inscriptions ouvertes jusqu'au dimanche 3 janvier à minuit, ou dès que c'est complet.</p></div>
+ <form class="card" id="f" novalidate>
+  <div class="bandeau"><span aria-hidden="true">ⓘ</span>Projet de formation : ce concours est fictif. Utilisez des informations inventées.</div>
+  <div class="grid2"><div class="f"><label for="prenom">Prénom</label><input id="prenom" value="Camille"></div><div class="f"><label for="nom">Nom</label><input id="nom" value="Martin"></div></div>
+  <div class="f err"><label for="email">E-mail</label><input id="email" type="email" value="camille@" aria-describedby="e1" aria-invalid="true"><small id="e1">Veuillez saisir un e-mail valide.</small></div>
+  <div class="grid2"><div class="f"><label for="galette">Nom de la galette</label><input id="galette" value="La Reine du Canal"></div><div class="f"><label for="garniture">Garniture</label><select id="garniture"><option>Frangipane</option><option>Pomme</option><option>Autre</option></select></div></div>
+  <label class="check" for="regl"><input type="checkbox" id="regl">J'accepte le règlement et l'utilisation de mes données pour le concours.</label>
+  <div class="cta"><button class="btn plein" type="submit">Valider mon inscription</button><button class="btn contour" type="button">Lire le règlement</button></div>
+ </form>
+</div></section>
+
+<section class="planche"><div class="wrap">
+ <div class="titre"><div class="eye">Pour Claude Code</div><h2>Ce qui change dans le design system</h2></div>
+ <div class="tok">
+  <div><h3 style="font-size:22px;margin-bottom:12px">Couleurs</h3><div class="sw">
+   <div><i style="background:#1F1813"></i>Brun nuit #1F1813 (nouveau)</div><div><i style="background:#FBF6EC"></i>Crème #FBF6EC</div><div><i style="background:#C9962B"></i>Doré fève #C9962B</div><div><i style="background:#8A5A1F"></i>Brun feuilletage #8A5A1F</div></div></div>
+  <div><h3 style="font-size:22px;margin-bottom:12px">Polices</h3><p style="margin:0 0 8px"><span style="font-family:Anton,Impact,sans-serif;font-size:30px;text-transform:uppercase">Anton</span> pour les titres, en majuscules</p><p style="margin:0">Inter pour le texte, inchangé</p></div>
+  <div><h3 style="font-size:22px;margin-bottom:12px">Composants</h3><ul class="chg"><li>Bloc d'accueil sombre, arrondi 28 px, photo fondue par un dégradé</li><li>Sections sombres et claires en alternance</li><li>Sur-titre doré précédé d'un trait</li><li>Boutons en pilule, 52 px de haut</li><li>Bordure des champs en brun doux, inchangée</li></ul></div>
+ </div>
+</div></section>
+<footer>Le Four du Canal · Projet de formation : boutique et coordonnées fictives</footer>
+<script>{document.getElementById('f').addEventListener('submit',e=>e.preventDefault())}</script>
+</body>
+</html>

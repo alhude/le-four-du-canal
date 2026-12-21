@@ -1,7 +1,14 @@
 import { concours } from "@/lib/concours";
 
 // Compteur de places : texte et barre dorée, qui se remplit avec les inscrits.
-export function PlacesRestantes({ places }: { places: number | null }) {
+// « surFondSombre » : fond de la barre adapté au brun nuit.
+export function PlacesRestantes({
+  places,
+  surFondSombre = false,
+}: {
+  places: number | null;
+  surFondSombre?: boolean;
+}) {
   if (places === null) {
     return (
       <p className="texte-petit">
@@ -23,7 +30,9 @@ export function PlacesRestantes({ places }: { places: number | null }) {
       {/* La barre répète le texte : elle est ignorée par les lecteurs d'écran. */}
       <div
         aria-hidden="true"
-        className="h-2 overflow-hidden rounded-full bg-sable"
+        className={`h-2 overflow-hidden rounded-full ${
+          surFondSombre ? "bg-white/15" : "bg-sable"
+        }`}
       >
         <div
           className="h-full rounded-full bg-dore"

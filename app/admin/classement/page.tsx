@@ -22,7 +22,7 @@ export default function PageClassement() {
   return (
     <>
       <EnTeteAdmin actuelle="/admin/classement" />
-      <main className="conteneur flex flex-col gap-6 pt-4 pb-12">
+      <main className="conteneur flex flex-col gap-6 pt-8 pb-12 md:pt-12">
         <h1>Classement</h1>
         {/* Suspense : texte d'attente pendant la lecture des notes. */}
         <Suspense fallback={<p>Calcul du classement…</p>}>
@@ -121,7 +121,7 @@ function Podium({ galettes }: { galettes: GaletteClassee[] }) {
           key={c.galette.id}
           className="carte flex min-w-0 flex-col gap-3 border-t-4 border-dore [overflow-wrap:anywhere]"
         >
-          <p className="font-titre text-2xl font-semibold">{texteRang(c)}</p>
+          <p className="font-titre text-[28px] leading-none uppercase">{texteRang(c)}</p>
           <div>
             <h3>{c.galette.nom_galette}</h3>
             <p>

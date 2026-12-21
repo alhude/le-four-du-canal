@@ -13,7 +13,10 @@ export default function PageConnexion() {
       <EnTeteSimple />
       <main className="conteneur pt-4 pb-12">
         <div className="mx-auto flex max-w-[480px] flex-col gap-6">
-          <h1>Connexion</h1>
+          <div className="flex flex-col gap-4">
+            <p className="sur-titre">Outil de l&apos;organisatrice</p>
+            <h1>Connexion</h1>
+          </div>
           <p>Cet espace est réservé à l&apos;organisatrice du concours.</p>
           <div className="carte">
             <FormulaireConnexion />

@@ -9,7 +9,7 @@ export function EnTeteSimple() {
       <Link
         href="/"
         aria-label={`${boutique.nom}, page du concours`}
-        className="inline-flex min-h-11 items-center gap-2 font-titre text-xl font-semibold text-texte no-underline"
+        className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-texte no-underline"
       >
         <Couronne />
         {boutique.nom}

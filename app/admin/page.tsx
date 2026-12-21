@@ -21,7 +21,7 @@ export default function PageParticipants({ searchParams }: PageProps<"/admin">) 
   return (
     <>
       <EnTeteAdmin actuelle="/admin" />
-      <main className="conteneur flex flex-col gap-6 pt-4 pb-12">
+      <main className="conteneur flex flex-col gap-6 pt-8 pb-12 md:pt-12">
         <h1>Participants</h1>
         {/* Suspense : texte d'attente pendant la lecture de la liste. */}
         <Suspense fallback={<p>Chargement de la liste…</p>}>

@@ -26,7 +26,7 @@ export default function PageEmails() {
   return (
     <>
       <EnTeteAdmin actuelle="/admin/emails" />
-      <main className="conteneur flex flex-col gap-6 pt-4 pb-12">
+      <main className="conteneur flex flex-col gap-6 pt-8 pb-12 md:pt-12">
         <h1>E-mails</h1>
         <p className="bandeau-info">
           <Couronne />
