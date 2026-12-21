@@ -25,10 +25,10 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 
 ## Ce qui fonctionne réellement
 
-- **Design system** configuré (polices Fraunces et Inter, couleurs, boutons, champs, cartes) : voir la page de test [http://localhost:3000/design](http://localhost:3000/design). Cette page sera supprimée à la séance 12, avant la démo.
+- **Design system** appliqué à toutes les pages (polices Fraunces et Inter, couleurs, boutons, champs, cartes) : voir `docs/04-design-system.md` et `app/globals.css`.
 - **Page de présentation du concours** (page d'accueil) : date et lieu, déroulé, critères, jury, prix, FAQ et infos pratiques. Les textes du concours se modifient surtout dans `lib/concours.ts`.
 - **Inscription** : le formulaire enregistre les participants dans Supabase. Les erreurs s'affichent sous les champs, la saisie est conservée et un e-mail déjà inscrit est refusé.
-- **Pages** `/merci` (confirmation) et `/reglement` (texte simple, sans validation juridique).
+- **Pages** `/merci` (confirmation), `/reglement` (texte simple, sans validation juridique) et une page « Page introuvable » pour les adresses inconnues.
 - **Mineurs** : la case « J'ai moins de 18 ans » rend obligatoires le nom et l'e-mail d'un parent, ainsi que son autorisation.
 - **Places et clôture** : le nombre de places restantes est lu dans Supabase à chaque visite. Le formulaire est remplacé par « Inscriptions closes » à 30 inscrits ou à la fin du dimanche 3 janvier 2027 (heure de Paris). La date se règle dans `lib/concours.ts`.
 - **Outil de l'organisatrice** (`/admin`) : accès par e-mail et mot de passe, pour un seul compte. Il affiche la liste des participants et le compteur « X / 30 », et permet de marquer une galette comme déposée ou de supprimer une inscription après confirmation.
@@ -39,6 +39,12 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Rappel et résultats**, en **mode test** : deux boutons de la page E-mails envoient un e-mail à chaque inscrit, après confirmation, et affichent le bilan (envoyés, erreurs). Les résultats donnent le podium (sans les prix), le rang de chaque participant et, pour les gagnants, leur prix ; ils ne partent que lorsque toutes les galettes déposées sont notées. L'envoi s'arrête après 3 erreurs de suite.
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
+## Ce qui est simulé ou en mode test
+
+- **Le concours lui-même** est fictif (projet d'école) : un bandeau le rappelle sur chaque page.
+- **Les e-mails** partent vraiment, mais uniquement vers l'adresse de la développeuse (mode test de Resend). Chaque e-mail indique à qui il était destiné.
+- **L'anonymat des galettes** pour le jury n'est pas géré par l'outil : il s'organise sur place, avec les fiches papier.
+
 ## Limites connues
 
 - Le site en ligne et la version locale utilisent la **même base de données** : un essai sur l'un compte aussi sur l'autre.
@@ -46,6 +52,8 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - Pas de récupération de mot de passe dans l'outil : il se change dans Supabase.
 - Pas de liste d'attente ni de désinscription en ligne.
 - Les données ne s'effacent pas toutes seules : l'organisatrice doit les supprimer un mois après l'événement.
+- Le rappel n'est pas programmé : l'organisatrice l'envoie avec le bouton, la veille du concours.
+- Pas encore fait (séances bonus) : version anglaise de la page, nouveau design, filtre des participants selon leurs notes.
 
 ## Mettre en ligne
 

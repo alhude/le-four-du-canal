@@ -22,6 +22,8 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 
 ## Séance 2 — Design system (page test `/design`)
 
+> La page `/design` a été supprimée à la séance 12, avant la démo. Le design system reste appliqué à toutes les pages.
+
 | ID | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
 |----|------|--------|------------------|--------|--------|------|
 | D01 | Polices | Ouvrir `localhost:3000/design` | Les titres sont en Fraunces (police à empattements), le texte en Inter | Titres en Fraunces, texte en Inter | ✅ | 18/12/2026 |
@@ -120,10 +122,12 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 
 | ID | Test | Étapes | Résultat attendu | Obtenu | Statut | Date |
 |----|------|--------|------------------|--------|--------|------|
-| R38 | Aucun bouton factice | Cliquer sur chaque bouton et lien de toutes les pages | Chacun fait ce qu'il annonce, ou indique clairement qu'il est simulé | | ⏸️ | |
-| R39 | Navigation au clavier | Remplir le formulaire avec la seule touche Tab | Tous les champs sont accessibles et le focus est visible | | ⏸️ | |
-| R40 | Secrets protégés | Vérifier sur GitHub que `.env.local` n'y est pas | Le fichier est absent, seul `.env.example` est présent | `.env.local` absent, `.env.example` présent, aucune clé dans l'historique (vérifié par Claude Code) | ✅ | 19/12/2026 |
-| R41 | README | Suivre le README sur un dossier vierge | Le projet démarre sans aide supplémentaire | Copie neuve installée et lancée avec succès, avec la base Supabase existante (vérifié par Claude Code) | ✅ | 19/12/2026 |
+| R38 | Aucun bouton factice | Cliquer sur chaque bouton et lien de toutes les pages | Chacun fait ce qu'il annonce, ou indique clairement qu'il est simulé | Conforme | ✅ | 21/12/2026 |
+| R39 | Navigation au clavier | Remplir le formulaire avec la seule touche Tab | Tous les champs sont accessibles et le focus est visible | Conforme | ✅ | 21/12/2026 |
+| R40 | Secrets protégés | Vérifier sur GitHub que `.env.local` n'y est pas | Le fichier est absent, seul `.env.example` est présent | `.env.local` absent, `.env.example` présent, aucune clé Supabase ni Resend dans l'historique (vérifié par Claude Code, refait à la séance 12) | ✅ | 21/12/2026 |
+| R41 | README | Suivre le README sur un dossier vierge | Le projet démarre sans aide supplémentaire | Copie neuve installée et lancée avec succès, avec la base Supabase existante (vérifié par Claude Code, refait à la séance 12 avec 6 réglages et 4 fichiers SQL) | ✅ | 21/12/2026 |
+| R42 | Page introuvable | Ouvrir une adresse inconnue, par exemple `/design` | Une page « Page introuvable » en français, avec un bouton vers la page du concours | Conforme | ✅ | 21/12/2026 |
+| R43 | **Parcours principal de la démo** (téléphone, en ligne) | Inscription avec une erreur corrigée, e-mail reçu, connexion, dépôt, notes, classement, envoi du rappel | Chaque étape fonctionne comme prévu | | ⏸️ | |
 
 ---
 

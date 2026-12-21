@@ -2,6 +2,8 @@
 
 *Cas pratique UNCODE SCHOOL — projet réalisé en vibe coding avec Claude Code.*
 
+**État au 21 décembre 2026 : niveau 3 livré.** Les trois paliers sont terminés et vérifiés (voir la partie 11 et `docs/05-cahier-de-recette.md`).
+
 ## 1. Besoin compris
 
 La pâtisserie indépendante **Le Four du Canal** organise un **concours amateur de galette des rois**. Elle veut :
@@ -63,6 +65,8 @@ Il n'y a pas de client réel. Les questions ci-dessous ont été posées et **le
 
 Si le temps manque, je rends le dernier palier terminé et je l'indique clairement.
 
+**Niveau livré : 3.** Les trois paliers sont terminés.
+
 ## 7. Choix techniques
 
 | Besoin | Outil | Pourquoi |
@@ -81,14 +85,26 @@ La landing page est hébergée à part (sur Vercel, et plus tard à une adresse 
 
 - L'outil organisatrice est protégé par **un identifiant et un mot de passe** (connexion Supabase). Il n'existe qu'un seul compte, sans gestion de rôles.
 - Les données personnelles des participants ne sont visibles que dans l'outil protégé.
-- Les e-mails partent **en mode test** : seule l'adresse de la développeuse les reçoit. Ce sera indiqué clairement dans l'outil et dans le README.
+- Les e-mails partent **en mode test** : seule l'adresse de la développeuse les reçoit. C'est indiqué dans chaque e-mail, sur la page de confirmation, dans l'outil (page E-mails) et dans le README.
 - Le prototype ne propose pas de paiement, de liste d'attente ni de désinscription en ligne.
 
 ## 10. Vérifications prévues
 
-Les résultats seront notés dans `docs/05-cahier-de-recette.md`. Par exemple :
+Les résultats sont notés dans `docs/05-cahier-de-recette.md`. Les quatre vérifications prévues ci-dessous sont conformes (tests R05, R07 à R11, R16, R17 et R28 à R30) :
 
 1. Une inscription valide affiche une confirmation et apparaît dans la liste des participants.
 2. Un e-mail invalide, un champ manquant ou un e-mail déjà inscrit affiche un message d'erreur clair.
 3. Le formulaire se ferme à 30 inscrits ou après la date limite.
 4. Le classement est correct sur un jeu de notes test, y compris en cas d'égalité.
+
+## 11. Écarts et décisions en cours de projet
+
+Ces choix ont été faits pendant la réalisation. Ils complètent ou ajustent le cadrage de départ.
+
+- **Notes et dépôt** : seule une galette marquée « déposée » peut être notée, et son dépôt ne peut plus être annulé tant que des notes sont saisies.
+- **Saisie des notes** : notes entières de 0 à 10, saisie possible en plusieurs fois. Après la 12e note, l'outil revient à la liste et propose la galette suivante.
+- **Égalité parfaite** : les galettes sont classées ex æquo, et l'attribution des prix est à décider avec le jury (question ouverte, partie 5).
+- **E-mail des résultats** : le podium donne seulement le classement, sans les prix. Chaque gagnant voit son prix dans son propre e-mail. Les résultats ne partent que quand toutes les galettes déposées sont notées.
+- **Rappel** : envoyé avec un bouton, n'importe quel jour, et non programmé automatiquement pour la veille.
+- **Numéro anonyme** : la page d'accueil annonçait un numéro anonyme par galette, que l'outil ne gère pas. La phrase a été remplacée par « le jury la goûtera sans connaître votre nom » : l'anonymat s'organise sur place, avec les fiches papier.
+- **Historique des e-mails** : chaque envoi est noté, avec le nom du participant, son adresse et le résultat.

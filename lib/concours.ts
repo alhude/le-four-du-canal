@@ -29,7 +29,7 @@ export const deroule = [
     heure: "10 h",
     titre: "Dépôt des galettes",
     texte:
-      "Apportez votre galette à la boutique : elle reçoit un numéro anonyme.",
+      "Apportez votre galette à la boutique : le jury la goûtera sans connaître votre nom.",
   },
   {
     heure: "14 h",
