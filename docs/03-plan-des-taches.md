@@ -1,5 +1,8 @@
 # Plan des tâches — 13 séances de 2 h
 
+- Cadrage du 17/12 : 1 h 30
+- **Total : 09 h 40**
+
 Chaque séance suit le même rituel :
 1. Ouvrir Claude Code dans le dossier du projet et demander : « Lis CLAUDE.md et docs/taches.md, on attaque la séance N ».
 2. Passer en **mode plan** (touches Maj+Tab) et valider le plan proposé.
