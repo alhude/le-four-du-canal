@@ -31,7 +31,7 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Pages** `/merci` (confirmation), `/reglement` (texte simple, sans validation juridique) et une page « Page introuvable » pour les adresses inconnues.
 - **Mineurs** : la case « J'ai moins de 18 ans » rend obligatoires le nom et l'e-mail d'un parent, ainsi que son autorisation.
 - **Places et clôture** : le nombre de places restantes est lu dans Supabase à chaque visite. Le formulaire est remplacé par « Inscriptions closes » à 30 inscrits ou à la fin du dimanche 3 janvier 2027 (heure de Paris). La date se règle dans `lib/concours.ts`.
-- **Outil de l'organisatrice** (`/admin`) : accès par e-mail et mot de passe, pour un seul compte. Il affiche la liste des participants et le compteur « X / 30 », et permet de marquer une galette comme déposée ou de supprimer une inscription après confirmation.
+- **Outil de l'organisatrice** (`/admin`) : accès par e-mail et mot de passe, pour un seul compte. Il affiche la liste des participants et le compteur « X / 30 », et permet de marquer une galette comme déposée ou de supprimer une inscription après confirmation. Un filtre affiche au choix toutes les galettes, les complètement notées, les partiellement notées ou les non notées (séance bonus 16).
 - **Notes du jury** (`/admin/notes/…`, depuis la liste) : 3 jurés × 4 critères, notes entières de 0 à 10. Seule une galette déposée peut être notée, et son dépôt ne peut plus être annulé tant que des notes sont saisies. La saisie peut se faire en plusieurs fois, et la liste indique le nombre de notes de chaque galette. Une fois les 12 notes enregistrées, on revient à la liste, qui propose la galette suivante.
 - **Classement** (`/admin/classement`) : total sur 40 calculé automatiquement, égalités départagées par le goût, podium avec les prix et liste des galettes non classées. En cas d'égalité parfaite, les galettes sont ex æquo et les prix sont à décider avec le jury.
 - **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher, et un bandeau en haut de chaque page indique que le concours est fictif.
@@ -53,7 +53,7 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - Pas de liste d'attente ni de désinscription en ligne.
 - Les données ne s'effacent pas toutes seules : l'organisatrice doit les supprimer un mois après l'événement.
 - Le rappel n'est pas programmé : l'organisatrice l'envoie avec le bouton, la veille du concours.
-- Pas encore fait (séances bonus) : version anglaise de la page, nouveau design, filtre des participants selon leurs notes.
+- Abandonné : la version anglaise de la page (séance bonus 14).
 
 ## Mettre en ligne
 

@@ -136,6 +136,12 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R49 | Design v2 : formulaire d'inscription | Valider avec un e-mail incorrect | Erreur sous le champ, saisie conservée, boutons en pilule | Conforme | ✅ | 21/12/2026 |
 | R50 | Design v2 : outil organisatrice | Se connecter, ouvrir Participants, Classement et E-mails | En-tête sombre, page en cours soulignée en doré, tableaux lisibles, « Se déconnecter » lisible sur ordinateur et téléphone | Conforme | ✅ | 21/12/2026 |
 | R51 | Design v2 : e-mail | Faire une inscription de test et ouvrir l'e-mail reçu | En-tête sombre avec le nom de la boutique, titres en majuscules, bandeau « Mode test » présent | Conforme | ✅ | 21/12/2026 |
+| R52 | Filtre : les quatre choix | Cliquer sur chaque bouton du filtre (ordinateur) | Seules les bonnes galettes s'affichent ; le bouton choisi est en brun plein ; le titre rappelle le filtre et le nombre | Conforme | ✅ | 21/12/2026 |
+| R53 | Filtre : les nombres | Comparer le nombre de chaque bouton aux badges « X / 12 notes » | « Toutes » est la somme des trois autres ; une galette non déposée compte dans « Non notées » | Conforme | ✅ | 21/12/2026 |
+| R54 | Filtre sans résultat | Choisir un filtre qui ne contient aucune galette | Un message l'explique ; « Afficher toutes les galettes » ramène à la liste complète | Conforme | ✅ | 21/12/2026 |
+| R55 | Filtre : une galette change de filtre | Saisir une note sur une galette non notée, puis compléter ses 12 notes | Elle passe dans « Partiellement notées », puis dans « Complètement notées » | Conforme | ✅ | 21/12/2026 |
+| R56 | Filtre : adresse modifiée à la main | Ouvrir `/admin?notes=nimportequoi` | Toutes les galettes s'affichent, sans erreur | Conforme | ✅ | 21/12/2026 |
+| R57 | Filtre sur téléphone | Afficher la liste à 375 px et choisir chaque option de la liste déroulante | Le filtre tient sur une ligne, la flèche n'est pas collée au bord, la liste se met à jour dès le choix et la bonne option reste affichée | Conforme | ✅ | 21/12/2026 |
 
 ---
 

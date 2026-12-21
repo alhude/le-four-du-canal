@@ -90,6 +90,14 @@ En tant qu'examinateur, je veux savoir si les e-mails partent vraiment, afin d'�
 - [ ] L'outil affiche « Mode test : les e-mails sont envoyés uniquement à l'adresse de la développeuse ».
 - [ ] Chaque envoi affiche son résultat (envoyé ou erreur) et n'annonce jamais un faux succès.
 
+**US15 — Filtrer les participants selon leurs notes (bonus)**
+En tant qu'organisatrice, je veux filtrer la liste des participants selon leurs notes, afin de voir d'un coup d'œil les galettes qui attendent encore le jury.
+- [ ] Je peux afficher au choix : toutes les galettes, les complètement notées (12 notes sur 12), les partiellement notées (de 1 à 11 notes) ou les non notées (0 note, y compris les galettes pas encore déposées).
+- [ ] Chaque choix indique son nombre de galettes, par exemple « Partiellement notées (2) ».
+- [ ] Le filtre choisi est mis en évidence, et le titre de la liste rappelle ce qui est affiché.
+- [ ] Si aucune galette ne correspond, un message le dit et propose d'afficher toutes les galettes.
+- [ ] Le filtre fonctionne sur téléphone (cartes) comme sur ordinateur (tableau).
+
 ## Liste des écrans
 
 | # | Écran | URL | Accès | Palier |

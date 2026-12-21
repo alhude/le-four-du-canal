@@ -70,6 +70,7 @@ Contrastes vérifiés (AA demande 4,5:1) :
 - **Bouton secondaire** : pilule, contour brun feuilletage, fond transparent. Sur fond sombre, le contour et le texte deviennent blancs.
 - **Bouton danger** (supprimer) : pilule, contour rouge cerise. Il demande toujours une confirmation.
 - **Champ de formulaire** (inchangé) : libellé au-dessus (jamais seulement un texte indicatif dans le champ), hauteur 48 px, arrondi 8 px, bordure brun doux. Bordure brun feuilletage quand le champ est actif, rouge en cas d'erreur, avec le message d'erreur dessous.
+- **Filtre de liste** : sur tablette et ordinateur, une rangée de boutons en pilule de 44 px de haut (le choix actif en bouton principal, les autres en bouton secondaire). Sur téléphone, une liste déroulante avec un libellé « Afficher », pour ne pas prendre trop de place.
 - **Case à cocher** (inchangée) : 20 px, avec un libellé cliquable.
 - **Carte** : fond blanc, arrondi 20 px, ombre légère, marge intérieure de 24 px.
 - **Badge** : petite pastille arrondie (« Mineur », « Déposée », « Notée »).

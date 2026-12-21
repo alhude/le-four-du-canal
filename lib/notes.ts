@@ -79,3 +79,13 @@ export function verifierNotes(participantId: string, donnees: FormData) {
   });
   return { saisie, erreurs, lignes };
 }
+
+// État des notes d'une galette, pour le filtre de la liste (US15).
+// Une galette pas encore déposée n'a aucune note : elle est « non notée ».
+export type EtatNotes = "completes" | "partielles" | "aucune";
+
+export function etatNotes(nombreDeNotes: number): EtatNotes {
+  if (nombreDeNotes >= NOTES_PAR_GALETTE) return "completes";
+  if (nombreDeNotes > 0) return "partielles";
+  return "aucune";
+}
