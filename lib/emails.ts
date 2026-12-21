@@ -1,6 +1,6 @@
 import "server-only"; // La clé Resend ne doit jamais arriver dans le navigateur.
 import { Resend } from "resend";
-import type { Email } from "@/lib/modele-confirmation";
+import type { Email } from "@/lib/modeles-email";
 import { exigerOrganisatrice } from "@/lib/session";
 import { connexionBase } from "@/lib/supabase";
 

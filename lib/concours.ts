@@ -20,6 +20,10 @@ export const boutique = {
   telephone: "01 99 00 12 34",
 };
 
+// Repris dans la FAQ et dans l'e-mail de rappel.
+export const conseilTransport =
+  "Apportez-la déjà cuite, à plat dans une boîte fermée. Le dépôt se fait à la boutique, à 10 h.";
+
 export const deroule = [
   {
     heure: "10 h",
@@ -90,8 +94,7 @@ export const faq = [
   },
   {
     question: "Comment transporter ma galette ?",
-    reponse:
-      "Apportez-la déjà cuite, à plat dans une boîte fermée. Le dépôt se fait à la boutique, à 10 h.",
+    reponse: conseilTransport,
   },
   {
     question: "L'inscription est-elle payante ?",

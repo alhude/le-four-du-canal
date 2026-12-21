@@ -4,7 +4,17 @@ import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect, RedirectType } from "next/navigation";
 import { compteConfigure, estOrganisatrice } from "@/lib/compte";
+import { prix } from "@/lib/concours";
+import { calculerClassement } from "@/lib/classement";
+import { emailsConfigures, envoyerEmail } from "@/lib/emails";
 import { lireNotes } from "@/lib/lecture-notes";
+import {
+  modeleRappel,
+  modeleResultats,
+  type Email,
+  type Laureat,
+} from "@/lib/modeles-email";
+import { lireParticipants, type Participant } from "@/lib/participants";
 import {
   compterNotes,
   NOTES_PAR_GALETTE,
@@ -219,4 +229,114 @@ export async function enregistrerNotes(
     redirect(`/admin?notee=${participantId}`, RedirectType.replace);
   }
   return { ...suite, enregistrees };
+}
+
+/* ---------- Rappel et résultats (US12, US13) ---------- */
+
+export type EtatEnvoi = {
+  bilan?: { envoyes: number; erreurs: number; nonEnvoyes: number };
+  erreur?: string;
+};
+
+// Après 3 échecs de suite (clé fausse, Resend en panne…), on arrête.
+const ECHECS_AVANT_ARRET = 3;
+
+export async function envoyerATous(
+  type: "rappel" | "resultats",
+): Promise<EtatEnvoi> {
+  await exigerOrganisatrice();
+  if (type !== "rappel" && type !== "resultats") {
+    return { erreur: "Type d'envoi inconnu." };
+  }
+  if (!emailsConfigures()) {
+    return {
+      erreur:
+        "L'envoi d'e-mails n'est pas réglé sur ce site : aucun e-mail n'est parti.",
+    };
+  }
+  const participants = await lireParticipants();
+  if (!participants) {
+    return { erreur: "La liste est indisponible : aucun e-mail n'est parti." };
+  }
+  if (participants.length === 0) {
+    return { erreur: "Aucun inscrit : aucun e-mail n'est parti." };
+  }
+
+  let ecrire: (p: Participant) => Email;
+  if (type === "rappel") {
+    ecrire = (p) =>
+      modeleRappel({
+        prenom: p.prenom,
+        nomGalette: p.nom_galette,
+        destinataire: p.email,
+      });
+  } else {
+    const notes = await lireNotes();
+    if (!notes) {
+      return {
+        erreur: "Les notes sont indisponibles : aucun e-mail n'est parti.",
+      };
+    }
+    const { classees, provisoire } = calculerClassement(participants, notes);
+    if (provisoire || classees.length === 0) {
+      return {
+        erreur:
+          "Le classement n'est pas terminé : aucun e-mail n'est parti. Veuillez d'abord compléter les notes.",
+      };
+    }
+    const podium: Laureat[] = classees
+      .filter((c) => c.rang <= prix.length)
+      .map((c) => ({
+        rang: c.rang,
+        exAequo: c.exAequo,
+        nomGalette: c.galette.nom_galette,
+        nom: `${c.galette.prenom} ${c.galette.nom}`,
+      }));
+    ecrire = (p) => {
+      const classee = classees.find((c) => c.galette.id === p.id);
+      return modeleResultats({
+        prenom: p.prenom,
+        nomGalette: p.nom_galette,
+        destinataire: p.email,
+        podium,
+        resultat: classee
+          ? {
+              rang: classee.rang,
+              exAequo: classee.exAequo,
+              sur: classees.length,
+            }
+          : null,
+      });
+    };
+  }
+
+  // Un e-mail après l'autre, avec une pause : Resend limite le nombre
+  // d'envois par seconde.
+  let envoyes = 0;
+  let erreurs = 0;
+  let echecsDeSuite = 0;
+  for (const p of participants) {
+    if (echecsDeSuite >= ECHECS_AVANT_ARRET) break;
+    if (envoyes + erreurs > 0) await pause(600);
+    const statut = await envoyerEmail(type, p.id, p.email, ecrire(p));
+    if (statut === "envoye") {
+      envoyes++;
+      echecsDeSuite = 0;
+    } else {
+      erreurs++;
+      echecsDeSuite++;
+    }
+  }
+  refresh(); // L'historique affiche les nouveaux envois.
+  return {
+    bilan: {
+      envoyes,
+      erreurs,
+      nonEnvoyes: participants.length - envoyes - erreurs,
+    },
+  };
+}
+
+function pause(millisecondes: number) {
+  return new Promise((fin) => setTimeout(fin, millisecondes));
 }

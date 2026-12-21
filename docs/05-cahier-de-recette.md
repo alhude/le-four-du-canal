@@ -103,9 +103,13 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R31b | US11 | Confirmation en ligne | S'inscrire sur l'URL Vercel avec une adresse inventée | E-mail reçu chez la développeuse, envoi visible dans l'historique | Conforme | ✅ | 20/12/2026 |
 | R32 | US11 | Affichage de l'e-mail | Ouvrir l'e-mail sur téléphone | Mise en page lisible, pas de texte `{{…}}` ou vide | Conforme | ✅ | 20/12/2026 |
 | R33 | US11 | Échec d'envoi | Mettre une clé Resend fausse dans `.env.local`, s'inscrire | L'inscription est enregistrée, l'erreur d'envoi est notée et la page n'annonce pas un e-mail envoyé | Conforme | ✅ | 20/12/2026 |
-| R34 | US12 | Rappel avec confirmation | Cliquer sur « Envoyer le rappel » | Une fenêtre demande confirmation avant l'envoi | | ⏸️ | |
-| R35 | US12 | Rappel reçu | Confirmer l'envoi | Résultat affiché (X envoyés / Y erreurs), e-mail reçu sur votre adresse | | ⏸️ | |
-| R36 | US13 | Résultats | Cliquer sur « Envoyer les résultats » | E-mail reçu avec le classement du podium | | ⏸️ | |
+| R34 | US12 | Rappel avec confirmation | Cliquer sur « Envoyer le rappel » | Une fenêtre demande confirmation avant l'envoi | Conforme | ✅ | 21/12/2026 |
+| R35 | US12 | Rappel reçu | Confirmer l'envoi | Résultat affiché (X envoyés / Y erreurs), e-mail reçu sur votre adresse | Conforme | ✅ | 21/12/2026 |
+| R36 | US13 | Résultats | Cliquer sur « Envoyer les résultats » | E-mail reçu avec le classement du podium | Conforme. À la demande de l'organisatrice, le podium de l'e-mail ne donne plus les prix, seulement le classement : seuls les gagnants voient leur prix | ✅ | 21/12/2026 |
+| R36b | US13 | Résultats bloqués | Laisser une galette déposée incomplètement notée, puis ouvrir la page E-mails | Le bouton « Envoyer les résultats » est grisé, avec une explication | Conforme | ✅ | 21/12/2026 |
+| R36c | US12 | Annulation | Cliquer sur « Envoyer le rappel », puis sur « Annuler » | La fenêtre se ferme, aucun e-mail ne part, l'historique ne change pas | Conforme | ✅ | 21/12/2026 |
+| R36d | US14 | Échec de l'envoi groupé | Mettre la clé `re_fausse` dans `.env.local`, puis envoyer le rappel | Bilan en rouge (« 0 envoyé, 3 erreurs… »), l'envoi s'arrête après 3 erreurs, et rien n'est annoncé comme envoyé | Conforme | ✅ | 21/12/2026 |
+| R36e | US12 | Affichage mobile | Afficher la page E-mails et la fenêtre de confirmation à 375 px | Les deux cartes sont l'une sous l'autre, la fenêtre est lisible, pas de défilement horizontal | Conforme | ✅ | 21/12/2026 |
 | R37 | US14 | Honnêteté du mode test | Ouvrir la page E-mails de l'outil | Le bandeau « Mode test : e-mails envoyés uniquement à l'adresse de la développeuse » est visible | Conforme | ✅ | 20/12/2026 |
 | R37b | US14 | Historique des envois | Après R31 et R33, ouvrir la page E-mails de l'outil | Un envoi « Envoyé (mode test) » et un envoi « Erreur » sont affichés, avec la date et l'adresse du participant | Conforme | ✅ | 20/12/2026 |
 | R37c | US14 | Affichage mobile | Afficher la page E-mails à 375 px de large | Pas de défilement horizontal, les 3 liens du menu sont lisibles | Conforme | ✅ | 20/12/2026 |

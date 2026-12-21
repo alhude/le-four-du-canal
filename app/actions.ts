@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { envoyerEmail } from "@/lib/emails";
-import { modeleConfirmation } from "@/lib/modele-confirmation";
+import { modeleConfirmation } from "@/lib/modeles-email";
 import { lireEtatInscriptions } from "@/lib/places";
 import { connexionBase } from "@/lib/supabase";
 import {

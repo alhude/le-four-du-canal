@@ -9,6 +9,7 @@ import {
 } from "@/lib/classement";
 import { prix } from "@/lib/concours";
 import { lireNotes } from "@/lib/lecture-notes";
+import { texteRang as ecrireRang } from "@/lib/modeles-email";
 import { criteresNotes } from "@/lib/notes";
 import { lireParticipants } from "@/lib/participants";
 
@@ -238,7 +239,7 @@ function NonClassees({ galettes }: { galettes: GaletteNonClassee[] }) {
 }
 
 function texteRang({ rang, exAequo }: GaletteClassee) {
-  return `${rang === 1 ? "1er" : `${rang}e`}${exAequo ? " ex æquo" : ""}`;
+  return ecrireRang(rang, exAequo);
 }
 
 // 33.666… devient « 33,7 ».

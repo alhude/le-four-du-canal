@@ -36,7 +36,7 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **Classement** (`/admin/classement`) : total sur 40 calculé automatiquement, égalités départagées par le goût, podium avec les prix et liste des galettes non classées. En cas d'égalité parfaite, les galettes sont ex æquo et les prix sont à décider avec le jury.
 - **Mise en ligne** sur Vercel. Le site demande aux moteurs de recherche de ne pas l'afficher, et un bandeau en haut de chaque page indique que le concours est fictif.
 - **E-mail de confirmation**, en **mode test** : il part après chaque inscription, mais arrive uniquement à l'adresse de la développeuse. La page de confirmation et l'outil (`/admin/emails`, avec l'historique des envois) l'indiquent. Si l'envoi échoue, l'inscription reste enregistrée.
-- **Pas encore fait** : e-mails de rappel et de résultats (séance 11).
+- **Rappel et résultats**, en **mode test** : deux boutons de la page E-mails envoient un e-mail à chaque inscrit, après confirmation, et affichent le bilan (envoyés, erreurs). Les résultats donnent le podium (sans les prix), le rang de chaque participant et, pour les gagnants, leur prix ; ils ne partent que lorsque toutes les galettes déposées sont notées. L'envoi s'arrête après 3 erreurs de suite.
 - L'adresse, l'e-mail et le téléphone de la boutique sont **fictifs**.
 
 ## Limites connues
