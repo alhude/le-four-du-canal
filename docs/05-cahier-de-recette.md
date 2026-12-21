@@ -127,13 +127,19 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R40 | Secrets protégés | Vérifier sur GitHub que `.env.local` n'y est pas | Le fichier est absent, seul `.env.example` est présent | `.env.local` absent, `.env.example` présent, aucune clé Supabase ni Resend dans l'historique (vérifié par Claude Code, refait à la séance 12) | ✅ | 21/12/2026 |
 | R41 | README | Suivre le README sur un dossier vierge | Le projet démarre sans aide supplémentaire | Copie neuve installée et lancée avec succès, avec la base Supabase existante (vérifié par Claude Code, refait à la séance 12 avec 6 réglages et 4 fichiers SQL) | ✅ | 21/12/2026 |
 | R42 | Page introuvable | Ouvrir une adresse inconnue, par exemple `/design` | Une page « Page introuvable » en français, avec un bouton vers la page du concours | Conforme | ✅ | 21/12/2026 |
-| R43 | **Parcours principal de la démo** (téléphone, en ligne) | Inscription avec une erreur corrigée, e-mail reçu, connexion, dépôt, notes, classement, envoi du rappel | Chaque étape fonctionne comme prévu | | ⏸️ | |
+| R43 | **Parcours principal de la démo** (téléphone, en ligne) | Inscription avec une erreur corrigée, e-mail reçu, connexion, dépôt, notes, classement, envoi du rappel | Chaque étape fonctionne comme prévu | Conforme, sur téléphone et en ligne | ✅ | 21/12/2026 |
 
 ---
 
 ## Bilan de recette (à remplir avant le rendu)
 
-- **Niveau livré** : …
-- **Tests OK** : … / … · **KO restants** : … (avec la raison et la prochaine étape)
-- **Tests retenus pour le rendu** : R05 (parcours principal), R11 ou R16 (cas d'erreur), R29 (classement avec égalité)
-- **Limites connues** : …
+- **Niveau livré** : **3** (palier 1 landing page et inscription, palier 2 outil organisatrice, palier 3 e-mails en mode test).
+- **Tests OK** : 72 / 72 · **KO restants** : 0. Aucun test n'est en attente.
+- **Tests retenus pour le rendu** : R05 (parcours principal), R11 (cas d'erreur : e-mail déjà inscrit), R29 (classement avec égalité départagée par le goût). R43 reprend le parcours complet de la démo.
+- **Limites connues** :
+  - Les e-mails sont en mode test : ils arrivent uniquement chez la développeuse (pas de nom de domaine vérifié dans Resend).
+  - Le site en ligne et la version locale partagent la même base de données.
+  - Le rappel n'est pas programmé : il part avec le bouton.
+  - L'anonymat des galettes pour le jury se gère sur papier, pas dans l'outil.
+  - Pas de liste d'attente, de désinscription en ligne ni de récupération de mot de passe.
+  - Question ouverte : l'attribution des prix en cas d'égalité parfaite (note de cadrage, partie 5).

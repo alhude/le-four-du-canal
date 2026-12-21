@@ -82,8 +82,9 @@ Ces séances peuvent passer avant les séances 12 et 13 s'il reste du temps.
 
 ## Finalisation
 
-- [ ] **Séance 12 — Vérifications finales**
-  - Temps prévu : 2 h · Temps réel : …
+- [x] **Séance 12 — Vérifications finales**
+  - Temps prévu : 2 h · Temps réel : 25 min
+  - ✅ Documents à jour, page de test supprimée, parcours de la démo (R43) conforme sur téléphone.
   - Mettre à jour la note de cadrage et le README (ce qui fonctionne et ce qui est simulé), et refaire tout le parcours.
   - Supprimer la page de test du design (`app/design/`), avant la démo, et retirer sa mention du README.
 - [ ] **Séance 13 — Démo et marge**
