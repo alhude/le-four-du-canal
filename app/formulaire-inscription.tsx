@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { inscrire, type EtatFormulaire } from "@/app/actions";
-import { Champ, lienErreur, MessageErreur } from "@/app/champ";
+import { Champ, lienErreur, MessageErreur, Obligatoire } from "@/app/champ";
 import {
   garnitures,
   valeursVides,
@@ -36,6 +36,8 @@ export function FormulaireInscription() {
     <form ref={formulaire} action={envoyer} noValidate>
       {/* La clé change après un refus : les champs se réaffichent avec la saisie. */}
       <div key={etat.essai} className="flex flex-col gap-6 text-base">
+        <p>Les champs marqués d&apos;un astérisque (*) sont obligatoires.</p>
+
         {(nombreErreurs > 0 || etat.messageGeneral) && (
           <p
             role="alert"
@@ -89,6 +91,7 @@ export function FormulaireInscription() {
           <div>
             <label htmlFor="garniture" className="libelle">
               Garniture
+              <Obligatoire />
             </label>
             <select
               id="garniture"
@@ -124,6 +127,7 @@ export function FormulaireInscription() {
             <span>
               J&apos;accepte le règlement et l&apos;utilisation de mes données
               pour l&apos;organisation du concours.
+              <Obligatoire />
             </span>
           </label>
           <MessageErreur nom="reglement" erreur={erreurs.reglement} />
@@ -199,7 +203,9 @@ function ChampsMineur({
                   defaultChecked={valeurs.autorisation}
                   {...lienErreur("autorisation", erreurs.autorisation)}
                 />
-                <span>J&apos;autorise mon enfant à participer au concours.</span>
+                <span>J&apos;autorise mon enfant à participer au concours.
+                  <Obligatoire />
+                </span>
               </label>
               <MessageErreur nom="autorisation" erreur={erreurs.autorisation} />
             </div>

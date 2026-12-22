@@ -142,13 +142,18 @@ Ce document liste les **tests manuels** à réaliser pour vérifier que le proto
 | R55 | Filtre : une galette change de filtre | Saisir une note sur une galette non notée, puis compléter ses 12 notes | Elle passe dans « Partiellement notées », puis dans « Complètement notées » | Conforme | ✅ | 21/12/2026 |
 | R56 | Filtre : adresse modifiée à la main | Ouvrir `/admin?notes=nimportequoi` | Toutes les galettes s'affichent, sans erreur | Conforme | ✅ | 21/12/2026 |
 | R57 | Filtre sur téléphone | Afficher la liste à 375 px et choisir chaque option de la liste déroulante | Le filtre tient sur une ligne, la flèche n'est pas collée au bord, la liste se met à jour dès le choix et la bonne option reste affichée | Conforme | ✅ | 21/12/2026 |
+| R58 | Astérisques : champs principaux | Ouvrir le formulaire d'inscription | Phrase « Les champs marqués d'un astérisque (*) sont obligatoires. » en haut ; un * après Prénom, Nom, E-mail, Téléphone, Nom de votre galette, Garniture et la case du règlement | Conforme | ✅ | 22/12/2026 |
+| R59 | Astérisques : partie mineur | Cocher « J'ai moins de 18 ans » | Pas de * sur cette case ; un * après les deux champs du parent et la case d'autorisation | Conforme | ✅ | 22/12/2026 |
+| R60 | Astérisques sur téléphone | Afficher le formulaire à 375 px de large | Les * restent sur la même ligne que leur libellé, rien ne déborde | Conforme | ✅ | 22/12/2026 |
+| R61 | Astérisques : rien d'autre ne change | Valider le formulaire vide | Les messages d'erreur s'affichent toujours sous chaque champ, comme avant | Conforme | ✅ | 22/12/2026 |
+| R62 | Pas d'astérisque à la connexion | Ouvrir `/admin/connexion` | Aucun * après E-mail ni Mot de passe ; la connexion fonctionne comme avant | Conforme | ✅ | 22/12/2026 |
 
 ---
 
 ## Bilan de recette (à remplir avant le rendu)
 
 - **Niveau livré** : **3** (palier 1 landing page et inscription, palier 2 outil organisatrice, palier 3 e-mails en mode test).
-- **Tests OK** : 72 / 72 · **KO restants** : 0. Aucun test n'est en attente.
+- **Tests OK** : 77 / 77 · **KO restants** : 0. Aucun test n'est en attente.
 - **Tests retenus pour le rendu** : R05 (parcours principal), R11 (cas d'erreur : e-mail déjà inscrit), R29 (classement avec égalité départagée par le goût). R43 reprend le parcours complet de la démo.
 - **Limites connues** :
   - Les e-mails sont en mode test : ils arrivent uniquement chez la développeuse (pas de nom de domaine vérifié dans Resend).

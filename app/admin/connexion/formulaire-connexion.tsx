@@ -27,6 +27,7 @@ export function FormulaireConnexion() {
           valeur={etat.email}
           erreur={etat.erreurs.email}
           autoComplete="username"
+          asterisque={false}
         />
         <Champ
           nom="motDePasse"
@@ -35,6 +36,7 @@ export function FormulaireConnexion() {
           valeur=""
           erreur={etat.erreurs.motDePasse}
           autoComplete="current-password"
+          asterisque={false}
         />
         <button type="submit" disabled={enCours} className="btn-principal">
           {enCours ? "Connexion en cours…" : "Se connecter"}

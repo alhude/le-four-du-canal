@@ -7,6 +7,12 @@ export function lienErreur(nom: string, erreur?: string) {
     : {};
 }
 
+// Astérisque des champs obligatoires. Masqué pour les lecteurs d'écran,
+// qui annoncent déjà « obligatoire » grâce à l'attribut required.
+export function Obligatoire() {
+  return <span aria-hidden="true"> *</span>;
+}
+
 export function MessageErreur({ nom, erreur }: { nom: string; erreur?: string }) {
   if (!erreur) return null;
   return (
@@ -23,6 +29,7 @@ export function Champ({
   erreur,
   type = "text",
   autoComplete,
+  asterisque = true,
 }: {
   nom: string;
   libelle: string;
@@ -30,11 +37,14 @@ export function Champ({
   erreur?: string;
   type?: string;
   autoComplete: string;
+  // false : pas de * (page de connexion, où il n'y a pas de phrase d'explication).
+  asterisque?: boolean;
 }) {
   return (
     <div>
       <label htmlFor={nom} className="libelle">
         {libelle}
+        {asterisque && <Obligatoire />}
       </label>
       <input
         id={nom}
